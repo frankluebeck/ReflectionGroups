@@ -1,0 +1,225 @@
+<!--  CoxReal.xml                                      Frank Lübeck  -->
+
+<Chapter Label="ch:CoxReal">
+<Heading>Real Reflection Groups, Coxeter Groups and Complex Reflection 
+Groups</Heading>
+
+<Section Label="sec:CoxGrpCartanMat">
+<Heading>Coxeter groups and Cartan matrices</Heading>
+
+Finite reflection groups over (a subfield of) the real numbers are 
+Coxeter groups and all Coxeter groups have a faithful representation as a
+real reflection group. Furthermore,  there is a classification  of the finite
+Coxeter groups.  These facts  will be  used in an  essential way  in the
+&ReflectionGroups; package. For the mathematical background we refer to <Cite
+Key="GP00"/>, <Cite Key="Bou68"/> and <Cite Key="Hum90"/>.
+<P/>
+
+We recall two fundamental definitions.
+<P/>
+
+Definition: A <E>Coxeter  group</E> <M>W</M> is a group  with an ordered
+generating set  <M>\{s_1, \ldots,  s_l\}</M> and  a presentation  <M>W =
+\langle s_1, \ldots, s_l \mid s_i^2 = 1, (s_i s_j)^{m_{ij}}  = 1, 1 \leq
+i,j \leq l, i \neq j\rangle</M>,  where the <M>m_{ij}</M> are the orders
+of the products <M>s_i s_j</M> (read this to leave  out the relation for
+<M>i,j</M> if the order of <M>s_i s_j</M> is infinite).
+<P/>
+
+The list of generators is  called <E>Coxeter generators</E> of <M>W</M>.
+We encode  such a  Coxeter presentation by  an <M>l  \times l</M>-matrix
+<M>M = (m_{ij})</M> where <M>m_{ij}</M> is the order   of <M>s_i s_j</M>
+and <M>s_j s_i</M>,  except that we set <M>m_{ij} =  0</M> if this order
+is infinite. In particular, <M>M</M> has 1 on the diagonal, is symmetric
+and has  non-negative integers  except 1 outside  the diagonal.  One can
+show that every matrix of this form is indeed a Coxeter matrix (that is,
+in the finitely presented group defined  by it the order of the products
+<M>s_i s_j</M> is <M>m_{ij}</M>).
+<P/>
+
+Definition  (see <Cite  Key="GP00" Where="1.1.1"/>): A real  <M>l \times
+l</M>-matrix <M>C = (c_{ij})</M> is called a <E>Cartan matrix</E> if the
+following conditions are fulfilled:
+<List >
+<Item>the diagonal entries <M>c_{ii} = 2</M>,</Item>
+<Item>for  <M>i \neq  j</M> we  have <M>c_{ij}  = 0</M>  if and  only if
+<M>c_{ji} = 0</M>,</Item>
+<Item>for <M>i \neq j</M> we have <M>c_{ij} \leq 0</M>,</Item>
+<Item>and for  <M>i \neq j</M> we  have <M>c_{ij} c_{ji} =  4 \cos^2(\pi
+/  m_{ij})</M>  where  <M>m_{ij}</M>  is   an  integer  at  least  2  or
+<M>\infty</M>.</Item>
+</List>
+<P/>
+
+There is  an obvious map  from Cartan  matrices to Coxeter  matrices: if
+<M>C =  (c_{ij})</M> is a  Cartan matrix then the  corresponding Coxeter
+matrix <M>M  = (m_{ij})</M> has <M>m_{ii}  = 1</M> on the  diagonal, and
+for <M>i \neq j</M> the entries <M>m_{ij} = m_{ji}</M> are determined by
+<M>c_{ij}  c_{ji}</M> as  in the  definition of  a Cartan  matrix (again
+setting <M>m_{ij} = 0</M> if <M>c_{ij} c_{ji} = 4</M>).
+<P/>
+
+Conversely,  it   is  easy  to   find  for  each  Coxeter   matrix  some
+corresponding  Cartan  matrix. There  is  a  unique  one which  is  also
+symmetric. Note that the value of <M>4 \cos^2(\pi / m)</M> is a rational
+number if  and only if  it is an  integer, so it can  be <M>0, 1,  2, 3,
+4</M> which correspond  to <M>m = 2, 3, 4,  6, \infty</M>, respectively.
+This shows  that Coxeter matrices which  only contain <M>0, 1,  2, 3, 4,
+6</M>  are those  which have  a  corresponding Cartan  matrix with  only
+integer values.
+<P/>
+
+Now  let  <M>G</M>  be  a  reflection  group  with  <M>l</M>  generating
+roots  <C>rts</C> and  generating  coroots <C>crts</C>,  as for  example
+constructed by <Ref Func="ReflectionGroupByRoots"/>. Let <C>C</C> be the
+<M>l \times l</M>-matrix  with <M>i,j</M>-th entry <C>crts[i]*rts[j]</C>
+(if  we consider  the  lists  of vectors  as  matrices  this is  <C>crts
+*  TransposedMat(rts)</C>),   see  <Ref   Attr="CartanMatrix"  Label="as
+attribute"/>.  If <C>C</C>  is a  Cartan  matrix as  defined above  then
+<M>G</M> is a Coxeter group,  and the generating reflections of <M>G</M>
+are a set of Coxeter generators, where the Coxeter relations can be read
+from the  Cartan matrix as  explained above.  In this situation  we call
+the  generating roots  and  coroots also  <Emph>simple roots</Emph>  and
+<Emph>simple coroots</Emph>.
+<P/>
+
+<Index>positive root</Index><Index>negative root</Index>
+If the simple roots are linearly independent they have the following
+special property: each root of <M>G</M> (that is, each image of a simple 
+root under an element of <M>G</M>) is a linear combination of the simple 
+roots in which either all coefficients are non-negative or all 
+coefficients are non-positive. The roots of the first kind are called
+<Emph>positive roots</Emph>, those of the second kind <Emph>negative 
+roots</Emph>; the negative roots are the negatives of the positive roots.
+The reflection of a simple root <M>r</M> maps <M>r</M> to 
+<M>-r</M> and permutes the other positive roots. The Coxeter length 
+of an element <M>w \in G</M> (see <Ref Subsect="ss:IsLeftDescending"/>) 
+is the number of positive roots which are mapped to negative roots by 
+<M>w</M>. See <Cite Key="GP00" Where="Chap. 1"/> and <Cite 
+Key="Hum90" Where="Chap. 5"/> for these facts.
+<P/>
+
+Vice  versa, given  any Coxeter  group <M>W</M>  described by  a Coxeter
+matrix <C>M</C> we can find  a faithful reflection representation over a
+real  field by  computing any  Cartan matrix  <C>C</C> corresponding  to
+<C>M</C>,  and any  factorization <C>C  = crts  * TransposedMat(rts)</C>
+with real  valued matrices <C>rts, crts</C>  of the same size.  Then the
+rows  of  <C>rts</C>  and  <C>crts</C>  describe  generating  roots  and
+coroots, respectively, of a reflection group isomorphic to <M>W</M>.
+<P/>
+
+
+<#Include Label="CanCoxeterGenerators">
+
+<#Include Label="IsCoxeterMatrix">
+
+<#Include Label="IsCartanMatrix">
+
+<#Include Label="CoxeterMatrixCartanMatrix">
+
+<#Include Label="CartanMatrixCoxeterMatrix">
+
+<#Include Label="CanSimpleRoots">
+
+<#Include Label="CoxeterGroup">
+
+<#Include Label="IsFiniteCoxeterMatrix">
+
+<#Include Label="CoxeterGroupAsStandardReflectionGroup">
+
+<#Include Label="CoxeterGroupAsFpGroup">
+
+<#Include Label="ReflectionSubgroupCanCoxeter">
+
+</Section>
+
+<Section Label="sec:FinCoxPermRoot">
+<Heading>Finite Coxeter groups as permutation groups on their roots</Heading>
+
+Finite Coxeter groups are usually represented as permutation groups on their roots. This 
+allows to use &GAP;'s efficient algorithms for permutation groups and 
+gives very fast methods to compute Coxeter lengths and Coxeter words of 
+elements.
+
+<#Include Label="CoxeterGroupPermutingRoots">
+
+<#Include Label="RootsCartanMatrix">
+
+<#Include Label="CoxeterComponentsCartanMatrix">
+
+<#Include Label="SimpleRootsSubsystem">
+
+<#Include Label="ReflectionSubgroupPermRoot">
+
+</Section>
+
+<Section Label="sec:LeftDescend">
+<Heading>Left descent sets, Coxeter lengths and Coxeter words </Heading>
+
+<Subsection Label="ss:IsLeftDescending">
+<Heading>Lengths of elements in Coxeter groups</Heading>
+
+In  a  Coxeter group  <M>W</M>  with  Coxeter generators  <M>S</M>  each
+element  <M>w  \in W</M>  can  be  written  as  product of  elements  in
+<M>S</M>, say  <M>w =  s_1 \cdots  s_k</M>. If  <M>k</M> is  the minimal
+number of factors  for such a factorization then <M>k</M>  is called the
+<Emph>Coxeter length</Emph> or just the <Emph>length</Emph> of <M>w</M>.
+The  sequence <M>s_1,  s_2, \ldots,  s_k</M> is  called a  <Emph>reduced
+(Coxeter) word</Emph> for <M>w</M>.
+<P/>
+A Coxeter word  is in general not  unique, the set of  elements <M>s \in
+S</M> such  that <M>s w</M> has  shorter length than <M>w</M>  is called
+the <Emph>left descent set</Emph> of <M>w</M>.
+<P/>
+In this  package we have  for some Coxeter  groups <M>W</M> a  method to
+decide  if  for  <M>w  \in  W</M>  and <M>s  \in  S</M>  the  length  of
+<M>s  w</M>  is  shorter  than  that of  <M>w</M>.  We  use  the  filter
+<Ref  Filt="CanIsLeftDescending"  />  for   such  groups.  The  elements
+of  <M>S</M>  are   always  denoted  by  their  position   in  the  <Ref
+Attr="CoxeterGenerators"/> of <M>W</M>.
+<P/>
+Consider a reflection representation of <M>W</M> with linearly 
+independent simple roots corresponding to the Coxeter generators 
+<M>S</M>, and the positive and negative roots as explained in 
+Section&nbsp;<Ref Sect="sec:CoxGrpCartanMat"/>. Then for <M>w  \in W</M> a
+generator <M>s \in S</M>  is in the left descent set  of <M>w</M> if and
+only if the simple root corresponding  to <M>s</M> is mapped by <M>w</M>
+to a negative root.
+<P/>
+For more details we refer again to <Cite Key="GP00" Where="Chap. 1"/>.
+</Subsection>
+
+<#Include Label="CanIsLeftDescending">
+
+<#Include Label="IsPositiveRoot">
+
+<#Include Label="ReducedRightCosetRepresentative">
+
+<#Include Label="ReducedDoubleCosetRepresentative">
+
+<#Include Label="CoxeterLength">
+
+<#Include Label="CoxeterWord">
+
+<#Include Label="ElementCoxeterWord">
+
+<#Include Label="LongestCoxeterElement">
+
+<#Include Label="CoxeterElements">
+
+</Section>
+
+<Section Label="sec:ComplexRefl">
+<Heading>Finite complex reflection groups</Heading>
+
+The finite irreducible complex reflection groups are classified by 
+Shephard and Todd. The groups of this classification can be constructed
+as permutation groups on their roots (see Section&nbsp;<Ref 
+Sect="sec:IsPermRoot"/>) with the following function.
+
+<#Include Label="ComplexReflectionGroup">
+
+</Section>
+
+</Chapter>
+

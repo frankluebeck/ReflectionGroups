@@ -1,0 +1,55 @@
+<!--  Classes.xml                                      Frank Lübeck  -->
+
+<Chapter Label="ch:Classes">
+<Heading>Data for Finite Reflection Groups</Heading>
+
+For finite reflection groups with known reflection type the reflection 
+degrees, the conjugacy classes, the irreducible characters and related 
+information are available from the data collections of this package. The classes and characters are
+labeled by 
+parameters and names (like partitions, tuples of partitions, or names for 
+exceptional groups), and they are given in a fixed ordering. For groups 
+with several irreducible components the parameters are lists with an 
+entry for each component, and the classes and characters are ordered 
+lexicographically with respect to the components.
+
+<Section Label="sec:Degrees">
+<Heading>Degrees, codegrees and braid relations</Heading>
+
+<#Include Label="ReflectionDegrees">
+
+<#Include Label="ReflectionCoDegrees">
+
+</Section>
+
+<Section Label="sec:Classes">
+<Heading>Conjugacy classes</Heading>
+
+<#Include Label="WordsClassRepresentatives">
+
+</Section>
+
+<Section Label="sec:Characters">
+<Heading>Characters</Heading>
+
+<#Include Label="CharacterParameters">
+
+<#Include Label="CharacterTableReflGrp">
+
+<#Include Label="InductionTable">
+
+</Section>
+
+<Section Label="sec:Symbols">
+<Heading>Partitions and symbols</Heading>
+
+The parameters of classes and characters of the classical groups are 
+described with partitions, tuples of partitions and symbols.
+
+<#Include Label="PartitionTupleToString">
+
+<#Include Label="SymbolPartitionTuple">
+
+</Section>
+
+</Chapter>

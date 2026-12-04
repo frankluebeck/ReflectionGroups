@@ -1,6 +1,6 @@
 ############################################################################
 ##  
-#W  GenRoot.gi                                                  Frank Lübeck
+#W  GenRoot.gi           GAP package ReflectionGroups          Frank Lübeck
 ##  
 ##  The files prg/GenRoot.g{d,i} contain basic functions for roots, coroots,
 ##  reflections and  reflection groups  which have an  associated reflection
@@ -18,6 +18,35 @@
 ##  Above we need `ComplexConj(root)' since we don't interpret this
 ##  as argument for the standard scalar product but as element of the
 ##  dual space wrt. the dual basis.
+##  
+###########################################################################
+##
+##  <#GAPDoc Label="ReflectionEigenvalue">
+##  <ManSection >
+##  <Func Arg="a" Name="ReflectionEigenvalue" />
+##  <Returns>a cyclotomic number or the argument <A>a</A></Returns>
+##  <Description>
+##  Several functions of this package accept the non-trivial eigenvalue 
+##  <M>\zeta</M> of a reflection in the three forms described in <Ref 
+##  Subsect="ss:SpecEigenValRefl"/>: as root of unity, as positive integer 
+##  <M>n</M> standing for <C>E(</C><M>n</M><C>)</C>, or as positive 
+##  rational number <M>r/s</M> (in lowest terms) standing for <M>\zeta = 
+##  </M><C>E(</C><M>s</M><C>)^</C><M>r</M>. This function translates the 
+##  second and third form into the first, any other argument <A>a</A> is 
+##  returned unchanged.
+##  <Example>
+##  gap> ReflectionEigenvalue(1/2);
+##  -1
+##  gap> ReflectionEigenvalue(2/3);
+##  E(3)^2
+##  gap> ReflectionEigenvalue(4);
+##  E(4)
+##  gap> ReflectionEigenvalue(E(5));
+##  E(5)
+##  </Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
 ##  
 InstallGlobalFunction(ReflectionEigenvalue, function(a)
   if IsInt(a) and a>0 then
@@ -82,17 +111,17 @@ end);
 ##  </ManSection>
 ##  <#/GAPDoc>
 ##  
-InstallMethod(Coroot, ["IsVector", "IsCyc"], function(root, a)
+InstallMethod(Coroot, ["IsRowVector", "IsCyc"], function(root, a)
   local   conjroot, zeta;
   zeta := ReflectionEigenvalue(a);
   conjroot := ComplexConjugate(root);
   return (1-zeta)/ (root*conjroot) * conjroot;
 end);
 ##  default order is two, resp. eigenvalue is -1
-InstallMethod(Coroot, ["IsVector"], function(root)
+InstallMethod(Coroot, ["IsRowVector"], function(root)
   return Coroot(root, -1);
 end);
-InstallMethod(DistinguishedCoroot, ["IsVector", "IsVector"], 
+InstallMethod(DistinguishedCoroot, ["IsRowVector", "IsRowVector"], 
 function(root, coroot) 
   local zeta, want, c, ev;
   zeta := 1 - coroot*root;
@@ -108,7 +137,7 @@ function(root, coroot)
   od;
   return c * coroot;
 end);
-InstallMethod(DistinguishedCoroot, ["IsVector", "IsCyc"], function(root, a)
+InstallMethod(DistinguishedCoroot, ["IsRowVector", "IsCyc"], function(root, a)
   local zeta;
   zeta := ReflectionEigenvalue(a);
   return Coroot(root, E(Order(zeta)));
@@ -166,7 +195,7 @@ end);
 ##  reflection from a root and coroot 
 ##  arg: root, coroot;  result: matrix for x-> x - (x*coroot) root 
 ##  root*coroot <> 0
-InstallMethod(ReflectionMatrix, ["IsVector", "IsVector"], 
+InstallMethod(ReflectionMatrix, ["IsRowVector", "IsRowVector"], 
 function(root, coroot)
   local   dim,  id;
   dim := Length(root);
@@ -174,12 +203,12 @@ function(root, coroot)
   return List([1..dim], i-> id[i]-coroot[i]*root);
 end);
 
-InstallMethod(ReflectionMatrix, ["IsVector", "IsCyc"], function(root, a)
+InstallMethod(ReflectionMatrix, ["IsRowVector", "IsCyc"], function(root, a)
   return ReflectionMatrix(root, Coroot(root, a));
 end);
 ##  default order is two (for vectors in Euclidean space with standard
 ##  scalar product)
-InstallMethod(ReflectionMatrix, ["IsVector"], function(root)
+InstallMethod(ReflectionMatrix, ["IsRowVector"], function(root)
   return ReflectionMatrix(root, Coroot(root, -1));
 end);
 
@@ -212,7 +241,7 @@ end);
 ##  gap> crts := [[2,0],[2,1]];
 ##  [ [ 2, 0 ], [ 2, 1 ] ]
 ##  gap> g := ReflectionGroupByRoots(rts,crts);
-##  Group([ [ [ -1, 0 ], [ 0, 1 ] ], [ [ -1, 0 ], [ -1, 1 ] ] ])
+##  <reflection group with 2 generating reflections>
 ##  gap> Size(g);
 ##  infinity
 ##  ]]></Example>
@@ -236,18 +265,28 @@ InstallGlobalFunction(ReflectionGroupByRoots, function(roots, arg...)
 ##        Add(coroots, Coroot(roots[i], E(Order(evorcr[i]))));
 ##      fi;
     # we take the roots and coroots as given
-    if IsVector(evorcr[i]) then
+    if IsRowVector(evorcr[i]) then
       Add(coroots, evorcr[i]);
     else
       Add(coroots, Coroot(roots[i], evorcr[i]));
     fi;
   od;
   gens := List([1..Length(roots)], i-> ReflectionMatrix(roots[i], coroots[i]));
-  res := ReflectionGroup(gens);
+  if Length(gens) = 0 then
+    res := ReflectionGroup(gens, [[1]]);
+    Setter(LieRank)(res, 1);
+  else
+    res := ReflectionGroup(gens);
+  fi;
   # see next attribute
   Setter(MatricesGeneratingReflections)(res, gens);
   Setter(GeneratingRoots)(res, roots);
   Setter(GeneratingCoroots)(res, coroots);
+
+  # overwrite for printing
+  res!.PrintNameAndArgs := ["ReflectionGroupByRoots", 
+                            Concatenation([roots], arg)];
+
   return res;
 end);
 
@@ -265,11 +304,11 @@ end);
 ##  corresponding to the generating roots  and coroots of <A>W</A>; see <Ref
 ##  Oper="ReflectionMatrix"/>.<P/>
 ##  
-##  Note that these must not be the <C>GeneratingReflections(<A>W</A>)</C>.
+##  Note that these need not be the <C>GeneratingReflections(<A>W</A>)</C>.
 ##  
 ##  <Example>
-##  gap> GeneratingReflections(W);        
-##  [ (1,5)(2,4)(6,8), (1,3)(2,6)(5,7) ]
+##  gap> genrts := [[1,-1,0],[0,2,-1]];; gencrts := [[1,-1,0 ],[0,1,0]];;
+##  gap> W := ReflectionGroupByRoots(genrts, gencrts);;
 ##  gap> MatricesGeneratingReflections(W);
 ##  [ [ [ 0, 1, 0 ], [ 1, 0, 0 ], [ 0, 0, 1 ] ], 
 ##    [ [ 1, 0, 0 ], [ 0, -1, 1 ], [ 0, 0, 1 ] ] ]
@@ -344,9 +383,9 @@ end);
 ##  <Returns>list of eigenvalues</Returns>
 ##  <Description>
 ##  
-##  For  <A>W</A> in  <Ref Filt="CanGeneratingReflections"/>  this attribute
-##  returns  the   list  of  non-trivial  eigenvalues   for  the  generating
-##  reflections if these are known.  Recall that these eigenvalues are roots
+##  For <A>W</A> in <Ref Filt="CanGeneratingRoots"/> this attribute
+##  returns the list of non-trivial eigenvalues of the generating
+##  reflections.  Recall that these eigenvalues are roots
 ##  of unity.<P/>
 ##  
 ##  </Description>
@@ -378,63 +417,9 @@ G -> NrGeneratingRoots(G)  );
 
 ###########################################################################
 ##  
-##  <#GAPDoc Label="LieRanks">
-##  <ManSection >
-##  <Heading>Ranks of Groups with Generating Roots</Heading>
-##  <Attr Arg="W" Name="LieRank" />
-##  <Attr Arg="W" Name="SemisimpleRank" />
-##  <Returns>an integer</Returns>
-##  <Description>
-##  <Index>Lie rank</Index>
-##  <Index >semisimple rank</Index>
-##  
-##  The  group <A>W</A>  must  be in  <Ref Filt="CanGeneratingRoots"/>.  The
-##  attribute <Ref  Attr="LieRank"/> is  the dimension  of the  vector space
-##  containing the roots. The  attribute <Ref Attr="SemisimpleRank"/> is the
-##  dimension of the vector space spanned by the (generating) roots.
-##  <P/>
-##  Note that  in general  the dimensions  of the  spans of  the generating 
-##  roots and of the generating coroots can be different.<P/>
-##  
-##  The  names  of  these  attributes   come  from  the  special  case  that
-##  the  generating  roots  and  coroots   form  a  root  system  (see  <Ref
-##  Sect="sec:RootSystems" />).
-##  
-##  <Example>
-##  gap> rts := [[1,-1,0],[0,1,-1]];; # roots and coroots of GL3(K)
-##  gap> W := ReflectionGroupByRoots(rts, rts);
-##  Group([ [ [ 0, 1, 0 ], [ 1, 0, 0 ], [ 0, 0, 1 ] ], 
-##    [ [ 1, 0, 0 ], [ 0, 0, 1 ], [ 0, 1, 0 ] ] ])
-##  gap> LieRank(W);                                              
-##  3
-##  gap> SemisimpleRank(W);
-##  2
-##  </Example>
-##  </Description>
-##  </ManSection>
-##  <#/GAPDoc>
-InstallMethod(SemisimpleRank, ["CanGeneratingRoots"],
-G -> RankMat(GeneratingRoots(G))  );
-
-##  `LieRank' is the dimension of the space containing the roots
-InstallMethod(LieRank, ["CanGeneratingRoots"], 
-function(G)
-  local   rts;
-  rts := GeneratingRoots(G);
-  if Length(rts) = 0 then
-    if HasReflectionParent(G) then
-      return LieRank(ReflectionParent(G));
-    fi;
-    Error("Don't have roots. Please, tell me my Lie rank!\n");
-  fi;
-  return Length(rts[1]);
-end);
-
-###########################################################################
-##  
 ##  <#GAPDoc Label="CartanMatrixAttr">
 ##  <ManSection >
-##  <Attr Arg="W" Name="CartanMatrix" />
+##  <Attr Arg="W" Name="CartanMatrix" Label="as attribute" />
 ##  <Returns>a matrix</Returns>
 ##  <Description>
 ##  
@@ -446,33 +431,112 @@ end);
 ##  Note that  the matrix <C>C</C> determines  the reflection representation
 ##  of <A>W</A> up to isomorphism if  the generating roots together with the
 ##  intersection of  all kernels  of the generating  coroots span  the whole
-##  vectorspace <M>V</M>.
+##  vector space <M>V</M>.
 ##  <P/>
 ##  Also note  that in  general this matrix  is not a  Cartan matrix  in the
 ##  sense of the  filter <Ref Oper="IsCartanMatrix"/> which  will be defined
-##  in the next section.
-##  <Example>
+##  in the next chapter.
+##  <Example><![CDATA[
 ##  gap> rts := [[1,-1,0],[0,1,-1]];; # roots and coroots of GL3(K)
 ##  gap> W := ReflectionGroupByRoots(rts, rts);
-##  Group([ [ [ 0, 1, 0 ], [ 1, 0, 0 ], [ 0, 0, 1 ] ], 
-##    [ [ 1, 0, 0 ], [ 0, 0, 1 ], [ 0, 1, 0 ] ] ])
+##  <reflection group with 2 generating reflections>
 ##  gap> CartanMatrix(W);                                              
 ##  [ [ 2, -1 ], [ -1, 2 ] ]
-##  </Example>
+##  ]]></Example>
 ##  </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
+# here we install the attribute for CanGeneratingRoots, the function
+# CartanMatrix will call this attribute
 InstallMethod(CartanMatrix, ["CanGeneratingRoots"],
 G -> GeneratingCoroots(G) * TransposedMat(GeneratingRoots(G))  );
 
 ################  computing roots, coroots, permutations ############
 
+###########################################################################
+##  
+##  <#GAPDoc Label="AllRoots">
+##  <ManSection >
+##  <Heading>Roots and Coroots</Heading>
+##  <Attr Arg="W" Name="Roots" />
+##  <Attr Arg="W" Name="Coroots" />
+##  <Returns>a list of vectors</Returns>
+##  <Attr Arg="W" Name="Reflections" Label="for CanGeneratingRoots" />
+##  <Returns>a list of group elements</Returns>
+##  <Description>
+##  The  group   <A>W</A>  must  be  in   <Ref  Filt="CanGeneratingRoots"/>.
+##  Then   <Ref   Attr="Roots"   />   returns  the   list   of   all   roots
+##  starting  with  the   generating  roots.  This  is  the   union  of  the
+##  orbits   of   the   generating   roots   under   the   group   generated
+##  by  <C>MatricesGeneratingReflections(<A>W</A>)</C>.   The  corresponding
+##  coroots  in the  same  order  are returned  by  <Ref Attr="Coroots"  />.
+##  <P/>
+##  For  groups  in  <Ref  Filt="CanGeneratingRoots"/>  the  attribute  <Ref
+##  Attr="Reflections" /> returns  the reflections in the same  order as the
+##  roots and coroots.
+##  <Example>
+##  gap> genrts := [[1,-1,0],[0,2,-1]];; gencrts := [[1,-1,0 ],[0,1,0]];;
+##  gap> W := ReflectionGroupByRoots(genrts, gencrts);;
+##  gap> Roots(W);
+##  [ [ 1, -1, 0 ], [ 0, 2, -1 ], [ -1, 1, 0 ], [ 1, 1, -1 ], [ 2, 0, -1 ], 
+##    [ 0, -2, 1 ], [ -1, -1, 1 ], [ -2, 0, 1 ] ]
+##  gap> Coroots(W);
+##  [ [ 1, -1, 0 ], [ 0, 1, 0 ], [ -1, 1, 0 ], [ 1, 1, 0 ], [ 1, 0, 0 ], 
+##    [ 0, -1, 0 ], [ -1, -1, 0 ], [ -1, 0, 0 ] ]
+##  gap> Reflections(W)[5] = ReflectionMatrix(Roots(W)[5], Coroots(W)[5]);
+##  true
+##  </Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
 ##  all `Roots' by orbit algorithm
 InstallMethod(Roots, ["CanGeneratingRoots"],
-G -> FullOrbits(MatricesGeneratingReflections(G), GeneratingRoots(G)) );
+# we compute the roots together with the coroots
+# by operating on pairs [root,coroot]
+function(G)
+  local rts, crts, rcr, orb;
+  rts := GeneratingRoots(G);
+  crts := GeneratingCoroots(G);
+  rcr := List([1..Length(rts)], i-> [rts[i], crts[i]]);
+  orb := FullOrbits(MatricesGeneratingReflections(G), rcr,
+           function(v, g) return [v[1]*g, v[2]*TransposedMat(g^-1)]; end);
+  crts := List(orb, a-> a[2]);
+  Setter(Coroots)(G, crts);
+  return List(orb, a-> a[1]);
+end);
 
+###########################################################################
+##  
+##  <#GAPDoc Label="PositionRoot">
+##  <ManSection >
+##  <Oper Arg="W, r" Name="PositionRoot" />
+##  <Attr Arg="W" Name="RootOrbitRepresentatives" />
+##  <Returns>an integer or <K>fail</K>, a list of integers</Returns>
+##  <Description>
+##  The  group   <A>W</A>  must  be  in   <Ref  Filt="CanGeneratingRoots"/>
+##  with a finite list of roots. <Ref Oper="PositionRoot"/> returns the 
+##  position of the vector <A>r</A> in <C>Roots(<A>W</A>)</C> (using a 
+##  sorted copy of the list of roots), or <K>fail</K> if <A>r</A> is not a
+##  root. <P/>
+##  
+##  <Ref Attr="RootOrbitRepresentatives"/> returns a list which has at 
+##  position <C>i</C> the position of the first root in the 
+##  <A>W</A>-orbit of the <C>i</C>-th root. (These are positions of 
+##  generating roots.)
+##  <Example>
+##  gap> g2 := ReflectionGroupByRoots([ [ 1, -1, 0 ], [ -2, 1, 1 ] ]);;
+##  gap> PositionRoot(g2, [1,1,-2]); PositionRoot(g2, [1,1,1]);
+##  12
+##  fail
+##  gap> RootOrbitRepresentatives(g2);
+##  [ 1, 2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 2 ]
+##  </Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+##  
 # to find position of given root quickly
-InstallMethod(SortedRoots, ["CanGeneratingRoots"], function(W)
+InstallMethod(CHEVIE_SortedRoots, ["CanGeneratingRoots"], function(W)
   local r, p;
   r := ShallowCopy(Roots(W));
   p := [1..Length(r)];
@@ -484,7 +548,7 @@ end);
 InstallMethod(PositionRoot, ["CanGeneratingRoots", "IsObject"],
 function(W, r)
   local sr, p;
-  sr := SortedRoots(W);
+  sr := CHEVIE_SortedRoots(W);
   p := Position(sr[1], r);
   if p = fail then
     return fail;
@@ -493,10 +557,43 @@ function(W, r)
   fi;
 end);
 
-##  `PermsRoots': permutation of `MatricesGeneratingReflections' on `Roots'
+
+###########################################################################
+##  
+##  <#GAPDoc Label="PermsRoots">
+##  <ManSection >
+##  <Attr Arg="W" Name="PermsRoots" />
+##  <Returns>a list of permutations</Returns>
+##  <Description>
+##  The  group   <A>W</A>  must  be  in   <Ref
+##  Filt="CanGeneratingRoots"/>, the generating roots must be linearly
+##  independent (see <Ref Prop="IsBasisGeneratingRoots"/>),
+##  and    <C>Roots(<A>W</A>)</C>     must    be    finite.     Then    <Ref
+##  Attr="PermsRoots"   />  returns   the  permutations   induced  by   the
+##  matrices <C>MatricesGeneratingReflections(<A>W</A>)</C> (see <Ref 
+##  Attr="MatricesGeneratingReflections"/>) on the roots
+##  (identified by their position in <C>Roots(<A>W</A>)</C>).
+##  
+##  <Example>
+##  gap> genrts := [[1,-1,0],[0,2,-1]];; gencrts := [[1,-1,0 ],[0,1,0]];;
+##  gap> W := ReflectionGroupByRoots(genrts, gencrts);;
+##  gap> PermsRoots(W);
+##  [ (1,3)(2,5)(6,8), (1,4)(2,6)(3,7) ]
+##  gap> U := ReflectionSubgroup(W, [2]);;
+##  gap> Roots(U);
+##  [ [ 0, 2, -1 ], [ 0, -2, 1 ] ]
+##  gap> PermsRoots(U);
+##  [ (1,2) ]
+##  </Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
 InstallMethod(PermsRoots, ["CanGeneratingRoots"],
 function(G)
   local   rts, pp, mats;
+  if not IsBasisGeneratingRoots(G) then
+    Error("PermsRoots: generating roots must be linearly independent.");
+  fi;
   rts := ShallowCopy(Roots(G));
   pp := Sortex(rts)^-1;
   mats := MatricesGeneratingReflections(G);
@@ -504,7 +601,7 @@ function(G)
 end);
 
 ##  this is an attribute just for caching purposes
-InstallMethod(OrbitsAndWordsPermsCGR, ["CanGeneratingRoots"],
+InstallMethod(CHEVIE_OrbitsAndWordsPermsCGR, ["CanGeneratingRoots"],
 function(G)
   return OrbitsAndWordsPerms(PermsRoots(G), RootsInclusion(G), []);
 end);
@@ -513,7 +610,7 @@ InstallMethod(RootOrbitRepresentatives, ["CanGeneratingRoots"],
         function(G)
   local   res,  ow,  orb,  i,  a;
   res := [];
-  ow := OrbitsAndWordsPermsCGR(G);
+  ow := CHEVIE_OrbitsAndWordsPermsCGR(G);
   for orb in ow do
     i := orb[1][1];
     for a in orb do
@@ -526,15 +623,25 @@ end);
 ##  all `Coroots' in same order as `Roots'
 InstallMethod(Coroots, ["CanGeneratingRoots"],
 function(G)
-  local mats, ow, res, a, orb, i;
-  # matrices of generators on V^\vee are transposed of those on V
-  mats := List(MatricesGeneratingReflections(G), TransposedMat);
-  ow := OrbitsAndWordsPermsCGR(G);
-  res := ShallowCopy(GeneratingCoroots(G));
-  for orb in ow do
-    for i in [2..Length(orb)] do
-      a := orb[i];
-      res[a[1]] := res[a[3]] * mats[a[2]];
+  local mats, res, orb, a;
+  if not HasRoots(G) then
+    # the method for Roots computes and sets the coroots as well
+    Roots(G);
+    if HasCoroots(G) then
+      return Coroots(G);
+    fi;
+  fi;
+  # the roots are known (maybe set explicitly), we transport the
+  # generating coroots along the orbits of the roots
+  mats := List(MatricesGeneratingReflections(G), m-> TransposedMat(m^-1));
+  res := [];
+  res{[1..NrGeneratingRoots(G)]} := GeneratingCoroots(G);
+  for orb in OrbitsAndWordsPerms(PermsRoots(G), [1..Length(Roots(G))],
+                                 [1..NrGeneratingRoots(G)]) do
+    for a in orb do
+      if a[2] <> 0 then
+        res[a[1]] := res[a[3]] * mats[a[2]];
+      fi;
     od;
   od;
   return res;
@@ -552,7 +659,7 @@ InstallMethod(GeneratingReflections, ["CanGeneratingRoots"],
 InstallMethod(Reflections, ["CanGeneratingRoots"],
 function(G)
   local   ow,  go,  pgr,  res,  orb,  i,  a,  g;
-  ow := OrbitsAndWordsPermsCGR(G);
+  ow := CHEVIE_OrbitsAndWordsPermsCGR(G);
   go := OrdersGeneratingReflections(G);
   res := ShallowCopy(GeneratingReflections(G));
   for orb in ow do
@@ -566,14 +673,82 @@ function(G)
   return res;
 end);
   
+###########################################################################
+##  
+##  <#GAPDoc Label="IndependentRoots">
+##  <ManSection >
+##  <Attr Arg="W" Name="IndependentRoots" />
+##  <Returns>list of positions</Returns>
+##  <Description>
+##  
+##  For a group <A>W</A>  in <Ref Filt="CanGeneratingRoots"/> this attribute
+##  returns a  list of positions  of generating  roots which form  a maximal
+##  linearly independent subset of all generating roots.
+##  
+##  <Example><![CDATA[
+##  gap> W := ReflectionGroupByRoots([[1,-1,0],[-1,1,0],[0,1,-1]]);
+##  <reflection group with 3 generating reflections>
+##  gap> IndependentRoots(W);       
+##  [ 1, 3 ]
+##  ]]></Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+InstallMethod(IndependentRoots, ["CanGeneratingRoots"], 
+        function(G)
+  return LinearlyIndependentRows(GeneratingRoots(G));
+end);
+
+###########################################################################
+##  
+##  <#GAPDoc Label="BaseExtensionRoots">
+##  <ManSection >
+##  <Attr Arg="W" Name="BaseExtensionRoots" />
+##  <Returns><C>[</C>list of basis vectors, 
+##  right inverse matrix<C>]</C></Returns>
+##  <Description>
+##  
+##  The  group <A>W</A>  must be  in <Ref  Filt="CanGeneratingRoots"/>. This
+##  attribute returns a list with two entries.  The first is a list of basis
+##  vectors of the space orthogonal to all coroots of <A>W</A>, that is, the
+##  intersection of the  null spaces of all coroots.  Considering this first
+##  entry  as a  matrix, the  second entry  is its  right inverse,  see <Ref
+##  Func="RightInverseMatrix"/>.
+##  
+##  <Example><![CDATA[
+##  gap> W := ReflectionGroupByRoots([[1,-1,0],[-1,1,0],[0,1,-1]]);
+##  <reflection group with 3 generating reflections>
+##  gap> BaseExtensionRoots(W);
+##  [ [ [ 1, 1, 1 ] ], [ [ 1 ], [ 0 ], [ 0 ] ] ]
+##  gap> List(GeneratingCoroots(W), cr-> BaseExtensionRoots(W)[1] * cr); 
+##  [ [ 0 ], [ 0 ], [ 0 ] ]
+##  ]]></Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+InstallMethod(BaseExtensionRoots, ["CanGeneratingRoots"],
+function(G)
+  local ir, sp;
+  if LieRank(G) - SemisimpleRank(G) = 0 then
+    return [[],[]];
+  fi;
+  if SemisimpleRank(G) = 0 then
+    return [IdentityMat(LieRank(G)), IdentityMat(LieRank(G))];
+  fi;
+  sp := NullspaceMat(TransposedMat(GeneratingCoroots(G)));
+  return [sp, RightInverseMatrix(sp)];
+end);
+
 ################  reflection subgroups with roots ##################
 
 ##  transfer the roots to a reflection subgroup, here l is list of positions
 ##  in list of reflections
-InstallMethod(ReflectionSubgroupByPositions, ["CanGeneratingRoots", "IsList"],
+InstallMethod(ReflectionSubgroup, ["CanGeneratingRoots", "IsList"],
         function(G, l)
   local   res,  pos;
-  res := ReflectionSubgroupBasic(G, l);
+  res := CHEVIE_ReflectionSubgroupBasic(G, l);
+  l := GeneratingReflectionsInclusion(res);
+  SetGeneratingRootsInclusion(res, l);
   if not IsSubset([1..NrGeneratingRoots(G)], l) then
     # non parabolic, in particular G is finite
     SetGeneratingRoots(res, Roots(G){l});
@@ -586,6 +761,56 @@ InstallMethod(ReflectionSubgroupByPositions, ["CanGeneratingRoots", "IsList"],
 end);
 
         
+###########################################################################
+##  
+##  <#GAPDoc Label="RootsInclusion">
+##  <ManSection >
+##  <Attr Arg="U" Name="RootsInclusion" />
+##  <Attr Arg="U" Name="GeneratingRootsInclusion" />
+##  <Attr Arg="U" Name="RootsRestriction" />
+##  <Returns>lists of positions</Returns>
+##  <Description>
+##  
+##  Let   <A>U</A>  be   a  reflection   subgroup  with   reflection  parent
+##  <C>W</C> which is in  <Ref Filt="CanGeneratingRoots"/>.  Let <C>rtsU</C>
+##  and  <C>rtsW</C>  be  the  lists  of  roots  <C>Roots(<A>U</A>)</C>  and
+##  <C>Roots(W)</C>, respectively.
+##  <P/>
+##  
+##  Then  <C>RootsInclusion(<A>U</A>)</C>  is  a   list  which  contains  in
+##  position <C>i</C> the position of the <C>i</C>-th element of <C>rtsU</C>
+##  in  the list  <C>rtsW</C>. <C>GeneratingRootsInclusion(<A>U</A>)</C>  is
+##  just the first part of the same list which corresponds to the generating
+##  roots of <A>U</A>. This is often  sufficient to know and works also when
+##  the list of all roots is very long or even infinite.<P/>
+##  
+##  The list  returned by <C>RootsRestriction(U)</C> is  unbound in position
+##  <C>i</C> if the  <C>i</C>-th element of <C>rtsW</C> is  not contained in
+##  <C>rtsU</C>. Otherwise  it is bound to  the position of this  element in
+##  <C>rtsU</C>.<P/>
+##  
+##  If  <A>U</A> has  no  reflection  parent then  <A>U</A>  itself is  used
+##  instead.
+##  
+##  <Example><![CDATA[
+##  gap> W := ReflectionGroupByRoots([[1,-1,0],[-1,1,0],[0,1,-1]]);;
+##  gap> Roots(W);
+##  [ [ 1, -1, 0 ], [ -1, 1, 0 ], [ 0, 1, -1 ], [ 1, 0, -1 ], [ -1, 0, 1 ], 
+##    [ 0, -1, 1 ] ]
+##  gap> U := ReflectionSubgroup(W, [3]);;
+##  gap> Roots(U);
+##  [ [ 0, 1, -1 ], [ 0, -1, 1 ] ]
+##  gap> RootsInclusion(U);
+##  [ 3, 6 ]
+##  gap> GeneratingRootsInclusion(U);
+##  [ 3 ]
+##  gap> RootsRestriction(U);
+##  [ ,, 1,,, 2 ]
+##  ]]></Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+##  
 ##  `RootsInclusion' and `RootsRestriction'. Here `ReflectionsInclusion' and
 ##  `ReflectionsRestriction' are reduced to the functions for the roots.
 ##  Functions for `Roots' and similar are reduced to RootsInclusion and
@@ -594,9 +819,9 @@ InstallMethod(RootsInclusion, ["CanGeneratingRoots"],
 G-> [1..Length(Roots(G))] );
 InstallMethod(RootsInclusion, ["CanGeneratingRoots and HasReflectionParent"],
 function(G)
-  local rp;
-  rp := Roots(ReflectionParent(G));
-  return List(Roots(G), x-> Position(rp, x));
+  local sr;
+  sr := CHEVIE_SortedRoots(ReflectionParent(G));
+  return sr[2]{List(Roots(G), x-> PositionSorted(sr[1], x))};
 end);
 
 InstallMethod(RootsRestriction, ["CanGeneratingRoots"],
@@ -629,7 +854,7 @@ InstallMethod(GeneratingRoots,
 function(G)
   local rp, ri;
   rp := ReflectionParent(G);
-  ri := RootsInclusion(G){[1..NrGeneratingRoots(G)]};
+  ri := RootsInclusion(G){[1..NrGeneratingReflections(G)]};
   if IsSubset([1..NrGeneratingRoots(rp)], ri) then
     return GeneratingRoots(rp){ri};
   else
@@ -641,7 +866,7 @@ InstallMethod(GeneratingCoroots,
 function(G)
   local rp, ri;
   rp := ReflectionParent(G);
-  ri := RootsInclusion(G){[1..NrGeneratingRoots(G)]};
+  ri := RootsInclusion(G){[1..NrGeneratingReflections(G)]};
   if IsSubset([1..NrGeneratingRoots(rp)], ri) then
     return GeneratingCoroots(rp){ri};
   else
@@ -651,51 +876,134 @@ end);
 
 ###########################################################################
 ##  
-##  <#GAPDoc Label="ReflectionGroupPermutingRoots">
+##  <#GAPDoc Label="IsBasisGeneratingRoots">
 ##  <ManSection >
-##  <Func Arg="roots, coroots" Name="ReflectionGroupPermutingRoots" />
-##  <Func Arg="roots[, eigenvals]" Name="ReflectionGroupPermutingRoots" 
-##  Label="with eigenvalues"/>
-##  <Returns>a reflection group as permutation group</Returns>
+##  <Prop Arg="W" Name="IsBasisGeneratingRoots" />
+##  <Returns><K>true</K> or <K>false</K></Returns>
 ##  <Description>
-##  
-##  This  function   returns  a  group   <C>G</C>  isomorphic  to   the  one
-##  generated  by  the reflections  corresponding  to  the given  roots  and
-##  coroots.  The  first   and  second  argument  must  be   lists  of  same
-##  length.   Then   <A>roots</A><C>[i]</C>   and   <A>coroots</A><C>[i]</C>
-##  or   <A>eigenvals</A><C>[i]</C>,   respectively,    determine   a   <Ref
-##  Oper="ReflectionMatrix"/>.  The  second  argument can  be  omitted,  the
-##  default is  that each  reflection has non-trivial  eigenvalue <M>-1</M>.
-##  <P/>
-##  
-##  The  elements of  the returned  group  <C>G</C> are  represented by  the
-##  permutations they  induce on the <C>Roots(G)</C>,  see Section&nbsp;<Ref
-##  Sect="sec:IsPermRoot"/>. <P/>
-##  
-##  This function  can only be applied  if <C>Roots(G)</C> is finite  and if
-##  the generating roots are linearly independent.
+##  For a group <A>W</A> in <Ref Filt="CanGeneratingRoots"/> this property
+##  says if the generating roots of <A>W</A> are a basis of the vector space
+##  spanned by all roots of <A>W</A>. Since each reflection 
+##  <M>s</M> with root <M>r</M> maps a vector <M>v</M> to <M>v - 
+##  r^\vee(v) r</M>, all roots are linear combinations of the generating 
+##  roots, so this property means that the generating roots are linearly
+##  independent. It is always <K>true</K> for groups in <Ref
+##  Filt="CanSimpleRoots"/>.
 ##  <Example><![CDATA[
-##  gap> genrts := [[1,-1,0],[0,2,-1]];; gencrts := [[1,-1,0 ],[0,1,0]];;
-##  gap> W := ReflectionGroupPermutingRoots(genrts, gencrts);
-##  Group([ (1,3)(2,5)(6,8), (1,4)(2,6)(3,7) ])
+##  gap> W := ReflectionGroupByRoots([[1,-1,0],[0,1,-1]]);;
+##  gap> IsBasisGeneratingRoots(W);
+##  true
+##  gap> W := ReflectionGroupByRoots([[1,-1,0],[0,1,-1],[1,0,-1]]);;
+##  gap> IsBasisGeneratingRoots(W);
+##  false
 ##  ]]></Example>
 ##  </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
 ##  
-InstallGlobalFunction(ReflectionGroupPermutingRoots, function(arg...)
-  local g, gens, res, attr;
-  g := CallFuncList(ReflectionGroupByRoots, arg);
-  if RankMat(GeneratingRoots(g)) <> NrGeneratingRoots(g) then
-    Error(Concatenation("For group permuting roots, the generating roots \n",
-                        "must be linearly independent.\n"));
-  fi;
-  gens := PermsRoots(g);
-  res := ReflectionGroup(gens);
-  for attr in [GeneratingRoots, GeneratingCoroots,
-               MatricesGeneratingReflections, Roots, PermsRoots] do
-    Setter(attr)(res, attr(g));
-  od;
-  return res;
+InstallMethod(IsBasisGeneratingRoots, ["CanGeneratingRoots"], 
+function(W)
+  local gr;
+  gr := GeneratingRoots(W);
+  return Length(gr) = 0 or RankMat(gr) = Length(gr);
 end);
 
+###########################################################################
+##  
+##  <#GAPDoc Label="RootsBySimples">
+##  <ManSection >
+##  <Attr Arg="W" Name="RootsBySimples" />
+##  <Returns>a list of vectors</Returns>
+##  <Description>
+##  The  group   <A>W</A>  must  be  in   <Ref  Filt="CanGeneratingRoots"/>.
+##  If its generating roots are a basis of the span of all roots (see <Ref
+##  Prop="IsBasisGeneratingRoots"/>) this attribute returns the list of 
+##  coefficient vectors of the roots <C>Roots(<A>W</A>)</C> with respect to
+##  this basis, otherwise it returns <K>fail</K>. <P/>
+##  
+##  <Example>
+##  gap> genrts := [[1,-1,0],[0,2,-1]];; gencrts := [[1,-1,0 ],[0,1,0]];;
+##  gap> W := ReflectionGroupByRoots(genrts, gencrts);;
+##  gap> RootsBySimples(W){[1..5]};
+##  [ [ 1, 0 ], [ 0, 1 ], [ -1, 0 ], [ 1, 1 ], [ 2, 1 ] ]
+##  gap> RootsBySimples(W) * GeneratingRoots(W) = Roots(W);
+##  true
+##  </Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+##  
+InstallMethod(RootsBySimples, ["CanGeneratingRoots"],
+function(G)
+  local gr, ri;
+  gr := GeneratingRoots(G);
+  if Length(gr) = 0 then
+    return [];
+  fi;
+  if not IsBasisGeneratingRoots(G) then
+    return fail;
+  fi;
+  return Roots(G) * RightInverseMatrix(gr);
+end);
+
+###########################################################################
+##  
+##  <#GAPDoc Label="LieRanks">
+##  <ManSection >
+##  <Heading>Ranks of Groups with Generating Roots</Heading>
+##  <Attr Arg="W" Name="LieRank" />
+##  <Attr Arg="W" Name="SemisimpleRank" />
+##  <Returns>an integer</Returns>
+##  <Description>
+##  <Index>Lie rank</Index>
+##  <Index >semisimple rank</Index>
+##  
+##  The  group <A>W</A>  must  be in  <Ref Filt="CanGeneratingRoots"/>.  The
+##  attribute <Ref  Attr="LieRank"/> is  the dimension  of the  vector space
+##  containing the roots. The  attribute <Ref Attr="SemisimpleRank"/> is the
+##  dimension of the vector space spanned by the (generating) roots.
+##  <P/>
+##  Note that  in general  the dimensions  of the  spans of  the generating 
+##  roots and of the generating coroots can be different.<P/>
+##  
+##  The names of these attributes come from the special case that the 
+##  roots and coroots form the root datum of a connected reductive group;
+##  then these numbers are the rank of the group and the rank of its 
+##  derived subgroup.
+##  
+##  <Example><![CDATA[
+##  gap> rts := [[1,-1,0],[0,1,-1]];; # roots and coroots of GL3(K)
+##  gap> W := ReflectionGroupByRoots(rts, rts);
+##  <reflection group with 2 generating reflections>
+##  gap> LieRank(W);                                              
+##  3
+##  gap> SemisimpleRank(W);
+##  2
+##  ]]></Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+InstallMethod(SemisimpleRank, ["CanGeneratingRoots"],
+function(G)
+  local gr;
+  gr := GeneratingRoots(G);
+  if Length(gr) = 0 then
+    return 0;
+  else
+    return RankMat(GeneratingRoots(G));
+  fi;
+end);
+
+##  `LieRank' is the dimension of the space containing the roots
+InstallMethod(LieRank, ["CanGeneratingRoots"], 
+function(G)
+  local   rts;
+  rts := GeneratingRoots(G);
+  if Length(rts) = 0 then
+    if HasReflectionParent(G) then
+      return LieRank(ReflectionParent(G));
+    fi;
+    Error("Don't have roots. Please, tell me my Lie rank!\n");
+  fi;
+  return Length(rts[1]);
+end);

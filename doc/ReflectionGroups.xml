@@ -1,33 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--  ReflectionGroups.xml                              Frank Lübeck  -->
+
 <!DOCTYPE Book SYSTEM "gapdoc.dtd"
-   [ <!ENTITY RefGrp "<Package>ReflectionGroups</Package>">
+   [ <!ENTITY ReflectionGroups "<Package>ReflectionGroups</Package>">
      <!ENTITY CHEVIE "<Package>CHEVIE</Package>">
    ]>
 
 <!-- Documentation of the ReflectionGroups package. 
-     Copyright 2018- by Frank Lübeck
-     Lehrstuhl D für Mathematik, RWTH Aachen, Germany -->
+     Copyright 2026- by Frank Lübeck
+     Lehrstuhl für Algebra und Zahlentheorie, RWTH Aachen, Germany -->
      
 <Book Name="ReflectionGroups"> 
 
 <TitlePage>
-  <Title>&RefGrp;</Title>
+  <Title>&ReflectionGroups;</Title>
+  <Subtitle>Reflection groups, Coxeter groups and their characters</Subtitle>
   <Version>( Version 
 <#Include SYSTEM "../VERSION">
  )
   </Version>
-  <Date>February 2018</Date>
+  <Date>December 2026</Date>
   <Author> Frank Lübeck 
     <Email>Frank.Luebeck@Math.RWTH-Aachen.De</Email>
     <Homepage>http://www.math.rwth-aachen.de/~Frank.Luebeck</Homepage>
   </Author>
-  <Copyright> &copyright; 2018- by Frank Lübeck <P/>
-<!-- We adopt the copyright regulations of &GAP; as detailed in the 
-     copyright notice in the &GAP; Reference Manual. -->
+  <Copyright> &copyright; 2026- by Frank Lübeck <P/>
     This package may be distributed under the terms and conditions of the
-    GNU Public License Version 3 or later,
-    see <URL>http://www.gnu.org/licenses</URL>.
+    GNU Public License Version 2 or later,
+    see <URL>https://www.gnu.org/licenses</URL> or the file COPYING.
+    <P/>
+    The packages ports parts of the <Package>GAP 3</Package> package
+    &CHEVIE; to <Package>GAP 4</Package> and also uses data from
+    &CHEVIE;. The original  code and the data files have copyright by
+    <P/>
+    Meinolf Geck, Gerhard Hiß, Frank Lübeck, Gunter Malle, Jean Michel
+    and Götz Pfeiffer.
   </Copyright>
 </TitlePage>
 
@@ -38,14 +46,18 @@
 <#Include SYSTEM "Intro.xml">
 <#Include SYSTEM "GenRefl.xml">
 <#Include SYSTEM "GenRoot.xml">
+<#Include SYSTEM "CoxReal.xml">
+<#Include SYSTEM "ReflType.xml">
+<#Include SYSTEM "Classes.xml">
+<#Include SYSTEM "ReflCoset.xml">
+<#Include SYSTEM "Hecke.xml">
+<#Include SYSTEM "CycPol.xml">
 <#Include SYSTEM "Utils.xml">
-
 
 </Body>
 
-<Bibliography Databases="RefGrpBib.xml" />
+<Bibliography Databases="ReflectionGroupsBib.xml" />
 
 <TheIndex/>
 
 </Book>
-

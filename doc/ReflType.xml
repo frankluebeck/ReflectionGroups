@@ -1,0 +1,64 @@
+<!--  ReflType.xml                                     Frank Lübeck  -->
+
+<Chapter Label="ch:ReflType">
+<Heading>Reflection Types</Heading>
+
+The finite irreducible Coxeter groups are classified, see 
+<Cite Key="Hum90" Where="Chap. 2"/>, and the finite irreducible complex 
+reflection groups were classified by Shephard and Todd, see 
+<Cite Key="ST54"/>. This chapter describes how the isomorphism 
+type of a reflection group with respect to this classification is 
+described and recognized (the irreducible components of affine Weyl 
+groups are also recognized). For groups with known type a lot of data are 
+available in this package, see Chapter&nbsp;<Ref Chap="ch:Classes"/>; 
+they are stored in the data tree <C>CHEVIE.DATA</C> (see <Ref 
+Sect="sec:CHEVIEDATA"/>).
+
+<Section Label="sec:CoxeterGroupType">
+<Heading>Finite Coxeter groups of given type</Heading>
+
+<#Include Label="CoxeterGroupSeriesRank">
+
+</Section>
+
+<Section Label="sec:ReflTypes">
+<Heading>Reflection types</Heading>
+
+<#Include Label="ReflectionTypeRecords">
+
+<#Include Label="ReflectionTypeFromArgs">
+
+<#Include Label="ReflectionTypeCartanMatrix">
+
+<#Include Label="FiniteTypeIrreducibleCartanMatrix">
+
+<#Include Label="HighestRootCorootCartanMatrix">
+
+<#Include Label="ReflectionName">
+
+<#Include Label="RootLengths">
+
+<#Include Label="PositionsHighestRoots">
+
+<#Include Label="PrintDiagram">
+
+</Section>
+
+<Section Label="sec:NatRep">
+<Heading>Symmetric groups and Weyl groups of type B and D as permutation 
+groups</Heading>
+
+The symmetric groups and the Weyl groups of type <M>B_l</M> and 
+<M>D_l</M> have natural permutation representations (on <M>n</M> and 
+<M>2l</M> points, respectively) which are much smaller than the 
+permutation representations on the roots. For groups in these 
+representations there are special methods for <Ref 
+Oper="IsLeftDescending"/> and related operations.
+
+<#Include Label="IsNaturalSymmetricReflectionGroup">
+
+<#Include Label="NaturalWeylB">
+
+</Section>
+
+</Chapter>

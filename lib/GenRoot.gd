@@ -1,6 +1,6 @@
 ############################################################################
 ##  
-#W  GenRoot.gd                                                  Frank Lübeck
+#W  GenRoot.gd           GAP package ReflectionGroups          Frank Lübeck
 ##  
 ##  The files prg/GenRoot.g{d,i} contain basic functions for roots, coroots,
 ##  reflections and  reflection groups  which have an  associated reflection
@@ -11,13 +11,13 @@
 ##  
 ##  <#GAPDoc Label="CanGeneratingRoots">
 ##  <ManSection >
-##  <Filt Name="CanGeneratingRoots" Arg="W" />
+##  <Filt Name="CanGeneratingRoots" Arg="W" Type="category"/>
 ##  <Description>
-##  This  basic  filter  in  the &RefGrp;  package  returns  <K>true</K>  if
+##  This basic filter in the &ReflectionGroups; package returns <K>true</K> if
 ##  <A>W</A> is a group on which the attribute <Ref Attr="GeneratingRoots"/>
 ##  can  be  called and  <K>false</K>  otherwise.  There are  several  other
-##  filters  in &RefGrp;,  e.g., <Ref  Filt="CanSimpleRoots"/>, which  imply
-##  <Ref Filt="CanGeneratingRoots"/>. <P/>
+##  filters in &ReflectionGroups;, e.g., <Ref Filt="CanSimpleRoots"/>, 
+##  which imply <Ref Filt="CanGeneratingRoots"/>. <P/>
 ##  
 ##  This filter  implies <Ref Filt="CanGeneratingReflections"/> and  the map
 ##  which sends the generating reflections to the reflections defined by the
@@ -33,7 +33,7 @@
 ##  </ManSection>
 ##  <#/GAPDoc>
 ##  
-DeclareFilter("CanGeneratingRoots");
+DeclareCategory("CanGeneratingRoots", IsGroup);
 InstallTrueMethod(CanGeneratingReflections, CanGeneratingRoots);
 
 ##  Basic operations
@@ -48,7 +48,6 @@ DeclareGlobalFunction("ReflectionEigenvalue");
 
 ##  Creating reflection groups by roots
 DeclareGlobalFunction("ReflectionGroupByRoots");
-DeclareGlobalFunction("ReflectionGroupPermutingRoots");
 
 ##  Attributes for groups with generating roots
 DeclareAttribute("GeneratingRoots", CanGeneratingRoots);
@@ -59,24 +58,27 @@ DeclareAttribute("EigenvaluesGeneratingReflections", CanGeneratingRoots);
 DeclareAttribute("NrGeneratingRoots", CanGeneratingRoots);
 DeclareAttribute("MatricesGeneratingReflections", CanGeneratingRoots);
 DeclareAttribute("Roots", CanGeneratingRoots);
-DeclareAttribute("SortedRoots", CanGeneratingRoots);
+DeclareAttribute("CHEVIE_SortedRoots", CanGeneratingRoots);
 DeclareAttribute("Coroots", CanGeneratingRoots);
-DeclareAttribute("IndependentRoots", CanGeneratingRoots);
-DeclareAttribute("BaseExtensionRoots", CanGeneratingRoots);
 DeclareAttribute("PermsRoots", CanGeneratingRoots);
-DeclareAttribute("AllPermsRoots", CanGeneratingRoots);
 DeclareAttribute("RootOrbitRepresentatives", CanGeneratingRoots);
 DeclareAttribute("RootsInclusion", CanGeneratingRoots);
+DeclareAttribute("GeneratingRootsInclusion", CanGeneratingRoots);
 InstallTrueMethod(CanGeneratingRoots, HasRootsInclusion);
 DeclareAttribute("RootsRestriction", CanGeneratingRoots);
-
-## We abuse notation for a more general setting
-DeclareAttribute("CartanMatrix", CanGeneratingRoots);
-DeclareAttribute("SemisimpleRank", CanGeneratingRoots);
-DeclareAttribute("LieRank", CanGeneratingRoots);
+DeclareProperty("IsBasisGeneratingRoots", CanGeneratingRoots);
+DeclareAttribute("RootsBySimples", CanGeneratingRoots);
+DeclareAttribute("IndependentRoots", CanGeneratingRoots);
+DeclareAttribute("BaseExtensionRoots", CanGeneratingRoots);
 
 ##  used internally by several functions
-DeclareAttribute("OrbitsAndWordsPermsCGR", CanGeneratingRoots);
+DeclareAttribute("CHEVIE_OrbitsAndWordsPermsCGR", CanGeneratingRoots);
 
 ##  More operations
 DeclareOperation("PositionRoot", [CanGeneratingRoots, IsObject]);
+
+##  Ranks and Cartan matrix (the latter is also declared in the GAP library
+##  for root systems of Lie algebras, we use it in a more general setting)
+DeclareAttribute("CartanMatrix", CanGeneratingRoots);
+DeclareAttribute("SemisimpleRank", CanGeneratingRoots);
+DeclareAttribute("LieRank", CanGeneratingRoots);

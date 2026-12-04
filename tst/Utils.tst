@@ -1,6 +1,6 @@
 gap> FullOrbits(SymmetricGroup(7),[2,3,4,3,1]);
 [ 2, 3, 4, 3, 1, 5, 6, 7 ]
-gap> v := MutableIdentityMat(2, GF(2));
+gap> v := IdentityMat(2, GF(2));
 [ <a GF2 vector of length 2>, <a GF2 vector of length 2> ]
 gap> gens := GeneratorsOfGroup(SL(2,2));
 [ <an immutable 2x2 matrix over GF2>, <an immutable 2x2 matrix over GF2> ]

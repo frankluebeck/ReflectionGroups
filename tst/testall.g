@@ -1,10 +1,10 @@
 ############################################################################
 ##  
-#W  testall.g          GAP package ReflectionGroups             Frank Lübeck
+#W  testall.g            GAP package ReflectionGroups           Frank Lübeck
 ##  
-##  Read all .tst in this and subdirectories
+##  Run all .tst files in the tst/ directory.
 
 LoadPackage( "ReflectionGroups" );
 
-TestDirectory(DirectoriesPackageLibrary( "ReflectionGroups", "tst" ));
-
+TestDirectory(DirectoriesPackageLibrary( "ReflectionGroups", "tst" ), 
+              rec(exitGAP := true));

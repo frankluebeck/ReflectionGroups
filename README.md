@@ -1,21 +1,46 @@
-
 ReflectionGroups: a GAP 4 package for reflection groups
 =======================================================
 
-This package will provide basic functionality to create and compute with
-reflection groups, in particular Coxeter groups. The functionality will be
-similar to parts of the CHEVIE package for GAP 3. 
+This package provides functionality for reflection groups, in 
+particular Coxeter groups, root systems and Coxeter
+cosets, their conjugacy classes and characters, and character tables of
+Iwahori-Hecke algebras. 
 
-Overview of the functionality:
-    ... to be filled during development ...
+This is a port to GAP 4 of parts of the functionality and data from the 
 
-The idea is that this package can be used by other packages that deal with,
-e.g., reductive algebraic and finite groups, representation theory, Hecke
-algebras, and so on.
+    CHEVIE package for GAP 3 
 
-Note that development is in an early stage. At this stage any functionality 
-may change at any time. Of course, the goal is a stable and reliable package
-on which others can build.
+by Meinolf Geck, Gerhard Hiß, Frank Lübeck, Gunter Malle, Jean Michel
+and Götz Pfeiffer.
+
+Much of the background is explained in the articles
+
+    Geck,  M.,  Hiss,  G.,  Lübeck,  F.,  Malle,  G. and Pfeiffer, G.,
+    CHEVIE-A  system  for  computing and processing generic character tables
+    for finite groups of Lie type, AAECC, 7 (1996), 175–210.
+
+    Michel,  J., The development version of the CHEVIE package of GAP3,
+    J. Algebra, 435 (2015), 308–336.
+    
+Note that the CHEVIE package, in particular the version by Jean Michel
+has more functionality. 
+
+This package is meant as a basis for further GAP 4 packages, e.g., on reductive
+groups and their representations. 
+These other packages may also port more functionality from CHEVIE in GAP 3.
+
+Building the documentation and the tests from the manual examples:
+
+    gap makedoc.g
+
+Running the tests:
+
+    gap tst/testall.g
+
+This package can be distributed under the terms and conditions of the GNU
+Public License Version 2 or later, see https://www.gnu.org/licenses or the
+file COPYING contained in this package.
 
    Frank Lübeck
+
 

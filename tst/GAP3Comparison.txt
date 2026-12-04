@@ -1,0 +1,104 @@
+Comparison of ReflectionGroups with CHEVIE in GAP 3
+=============================================
+
+Notes on differences to (and checks against) the CHEVIE package in GAP 3,
+mainly the development version by Jean Michel (gap3-jm, 2023). The
+reference data computed with GAP 3 are in the files tst/gap3/*.g, they
+are used by the corresponding tests in tst/*.tst.
+
+
+Conventions which are the same as in CHEVIE
+-------------------------------------------
+- Roots and coroots are row vectors with respect to dual bases, the Cartan
+  matrix is C[i][j] = <coroot_i, root_j>.
+- Finite Coxeter groups are permutation groups on the 2N roots; positive
+  roots first, ordered as by RootsCartan in CHEVIE, then the negative
+  roots in the same order. Roots of PermRootGroup are ordered as in CHEVIE
+  (generators applied in turn to the roots found so far).
+- CoxeterGroup(type, rank, ..., "sc") as in CHEVIE: simple coroots are the
+  standard basis, the simple roots are the columns of the Cartan matrix.
+- The ordering of indices in reflection types (recognition of finite types
+  ported from CHEVIE), the ordering of conjugacy classes and characters,
+  class and character parameters and names are those of the CHEVIE data.
+- Type D4 components of Coxeter cosets are normalized such that the twist
+  is (1,2) for 2D4 and (1,2,4) for 3D4; characters of cosets are given by
+  Lusztig's preferred extensions.
+- The generating roots and reflections of ComplexReflectionGroup are those
+  of CHEVIE.
+- Hecke algebras: (T_s - u0)(T_s - u1) = 0, square roots are roots of
+  -u0*u1 (the "rootParameter" of CHEVIE).
+- HeckeClassPolynomials uses the same algorithm (Geck-Pfeiffer, reduction
+  by cyclic shifts and T_sws T_s^2).
+- InductionTable, jInductionTable and JInductionTable compute the same 
+  tables (j- and J-induction truncate by equal b- and a-values).
+
+
+Changed names and representations
+---------------------------------
+- Record components of GAP 3 are attributes/operations, e.g. W.roots is
+  RootsBySimples(W), W.N is NrPositiveRoots(W).
+- MatXPerm / PermMatX are ReflectionRepresentationMatrix and
+  ElementReflectionRepresentationMatrix.
+- Mvp's are replaced by GAP 4 (multivariate) polynomials and rational
+  functions.
+- The complex unit I of the Decimal code is called ComplexI.
+- Character tables are standard GAP 4 character tables.
+- Conjugacy classes of elements are identified with PositionConjugacyClass
+  from the CCTab package (instead of class invariant data).
+- ReflectionName: names of components of reflection subgroups do not
+  contain the labels of the generators (like "A2<2,3>" in CHEVIE), use
+  RootsInclusion for this information. Affine types are named "Aff(A2)"
+  etc. A B2 = C2 component of a reflection subgroup lying in a component of
+  type B_l or C_l with l > 2 of the parent gets the type of that component
+  (otherwise B2, as in CHEVIE). A top-level group created with "C", 2 keeps
+  this type.
+- In Hecke character tables for I2(m), m even, with equal parameters, no
+  square roots are needed (we use squv = u).
+
+
+Errors and inconsistencies found in GAP 3
+-----------------------------------------
+- G2 Hecke algebra (tbl/weylg2.g, squv): for equal parameters u = v CHEVIE
+  uses squv = u0*u1 (= -q for parameters [q,-1]), if root parameters are
+  given it uses sqrtpara[1]*sqrtpara[2] (= +x*y for q = x^2). These have
+  opposite signs, only the first gives the character table of W for
+  q = 1. ReflectionGroups uses s = r1*r2 with the sign such that the
+  specialization gives the group table, so with root parameters the last
+  two characters (phi{2,1} and phi{2,2}) are swapped compared to GAP 3.
+  The reference data in tst/gap3/hecke.g are adjusted for this.
+- The character table of G(8,4,2) in GAP 3 has a row of norm 2. The
+  ReflectionGroups table (computed by Clifford theory from G(8,1,2)) was checked
+  against the table computed by GAP from the group.
+
+
+Performance
+-----------
+- HeckeClassPolynomials for random elements of W(E8) with symbolic
+  parameter q: GAP 3 needed 16 to 220 seconds for elements of length 53 to
+  76, ReflectionGroups needs 2 to 124 seconds for elements of length 56 to 80.
+  The number of terms in the intermediate sums grows quickly (up to about
+  10^5 for length 80).
+
+
+Checks against GAP 3 (see tst/gap3/)
+------------------------------------
+- coxgroups.g: generators, roots, Coxeter words for many Coxeter groups.
+- types.g: 93 cases of type recognition (incl. reflection subgroups).
+- complex.g: 43 complex reflection groups.
+- chars.g, impchars.g: class and character data, character tables of
+  classical types and of 21 groups G(p,q,r).
+- cosets.g: 19 Coxeter cosets.
+- cycpol.g: 60 factorizations into cyclotomic polynomials.
+- hecke.g: Hecke character tables and class polynomials of random
+  elements for 20 Coxeter groups up to E8.
+- induction.g: induction, j-induction and J-induction tables (22 cases).
+
+
+Not ported (yet)
+----------------
+- Type recognition of reflection subgroups of non-real complex reflection
+  groups.
+- a- and A-values of characters of G(p,q,r) with 1 < q < p (CHEVIE gets
+  them from Schur elements).
+- Non-real reflection cosets, Hecke algebras of cosets,
+  Hecke algebras as objects, Kazhdan-Lusztig theory, braid groups.

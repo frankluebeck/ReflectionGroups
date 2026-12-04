@@ -16,6 +16,18 @@ DeclareGlobalFunction("AddToSEBasis");
 DeclareGlobalFunction("SpinVectors");
 DeclareGlobalFunction("LinearlyIndependentRows");
 DeclareGlobalFunction("RightInverseMatrix");
+DeclareGlobalFunction("CHEVIE_EmptyFinitelyGeneratedGroup");
 
+##  General operation to represent objects as a record
+DeclareOperation("AsRecord", [IsObject]);
 
+##  An attribute with high rank that must be set explicitly, 
+##  we define a  method for PrintString if it is set.
+DeclareAttribute("PrintNameAndArgs", IsObject, SUM_FLAGS-10);
 
+##  We often want to look at list of small integers
+DeclareGlobalFunction("IntListToString");
+DeclareGlobalFunction("IntListTupleToString");
+
+##  for TeX output
+DeclareGlobalFunction("TeXBracket");

@@ -1,8 +1,10 @@
-<Chapter Label="ch:Utils">
-<Heading>Utilities from the &RefGrp; Package</Heading>
+<!--  Utils.xml                                        Frank Lübeck  -->
 
-The utilities described here are used  in the &RefGrp; package, but some
-of them may be of more general interest.
+<Chapter Label="ch:Utils">
+<Heading>Utilities from the &ReflectionGroups; Package</Heading>
+
+The utilities described here are used in the &ReflectionGroups; package, 
+but some of them may be of independent interest.
 
 <Section Label="sec:UtilOrb">
 <Heading>Functions to Compute Orbits</Heading>
@@ -12,6 +14,7 @@ of them may be of more general interest.
 <#Include Label="OrbitsAndWordsPerms">
 
 </Section>
+
 <Section Label="sec:SEUtil">
 <Heading>Linearly Independent Vectors</Heading>
 
@@ -23,6 +26,96 @@ of them may be of more general interest.
 
 </Section>
 
+<Section Label="sec:UtilMisc">
+<Heading>Miscellaneous Utilities</Heading>
+
+<#Include Label="PrintNameAndArgs">
+
+<#Include Label="IntListToString">
+
+<#Include Label="TeXBracket">
+
+<#Include Label="TeXStrip">
+
+</Section>
+
+<Section Label="sec:UtilDataTree">
+<Heading>Data Trees</Heading>
+
+Data trees are used to store the data collections of this package (and of
+other packages which use it). They allow to put placeholders for data into 
+a data tree which are only loaded from files when they are needed.
+
+<#Include Label="NewDataTree">
+
+<#Include Label="LoadInfo">
+
+<#Include Label="LeafPathsDataTree">
+
+<#Include Label="GenerateDataIndexFile">
+
+</Section>
+
+<Section Label="sec:CHEVIEDATA">
+<Heading>The Data Tree <C>CHEVIE.DATA</C></Heading>
+
+The data collections of this package are stored in the data tree 
+<C>CHEVIE.DATA</C>. The data are in files 
+<F>data/&lt;Functionality&gt;.g</F> (possibly split further for large data)
+which are only read when some of their data are needed. 
+The first key of a path is the name of the functionality, the following
+keys usually describe a type of (irreducible) reflection group, for 
+example the series and the rank (like <C>"E", 6</C>), see <Ref 
+Func="TypeKeys"/>. 
+Other packages can add further keys, for example for the isogeny type of a 
+root datum or the characteristic of a field.
+
+<#Include Label="CHEVIEDATA">
+
+Data for an irreducible component of a given reflection type are stored in
+<C>CHEVIE.DATA</C> under a path which starts with the name of the 
+functionality, followed by the keys returned by <Ref Func="TypeKeys"/>.
+Data which are the same for a whole series are usually stored as a 
+function of the rank (or the bond), see the description of 
+<Ref Func="GetDataTree"/>.
+
+<#Include Label="TypeData">
+
+</Section>
+
+<Section Label="sec:Decimal">
+<Heading>Decimal Approximations of Cyclotomic Numbers</Heading>
+
+The &ReflectionGroups; package provides some functionality for computing with
+fixed point approximations  of real numbers. The main  motivation is the
+question of deciding  if a real cyclotomic number in  &GAP; is positive,
+see the function <Ref Func="HasPositiveRealPartCyc"/>.
+<P/>
+
+The package implements an interval arithmetic for the approximate 
+numbers, such that a comparison function as <Ref 
+Func="TrulyLessDecimal"/> can be implemented.
+<P/>
+
+The  package also  provides the  operation <Ref  Func="ComplexNumber"/> 
+which   creates   objects   which    have   a   <Emph>real</Emph>   and 
+<Emph>imaginary</Emph> part and add and multiply like complex numbers.  
+<P/>
+
+<#Include Label="ComplexNumber">
+
+<#Include Label="DecimalApproximation">
+
+<#Include Label="SqrtDecimalApproximation">
+
+<#Include Label="PiDecimalApproximation">
+
+<#Include Label="RealPartCycDecimalApproximation">
+
+<#Include Label="TrulyLessDecimal">
+
+<#Include Label="HasPositiveRealPartCyc">
+
+</Section>
+
 </Chapter>
-
-

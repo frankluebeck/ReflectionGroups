@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE file SYSTEM "bibxmlext.dtd">
+<file>
+<string key="archmath" value="Arch. Math."/>
+<string key="camupress" value="Cambridge University Press "/>
+<string key="inventm" value="Invent. Math."/>
+<string key="jalg" value="J. Algebra"/>
+<string key="crelle" value="J. Reine Angew. Math."/>
+<string key="wiley" value="John Wiley, New York"/>
+<string key="mathann" value="Math. Ann."/>
+<string key="oxunpress" value="Oxford University Press"/>
+<entry id="AL82"><article>
+  <author>
+    <name><first>D.</first><last>Alvis</last></name>
+    <name><first>G.</first><last>Lusztig</last></name>
+  </author>  
+  <title>The representations and generic degrees of the <C>Hecke</C>
+                      algebra of type <C><M>H_4</M></C></title>
+  <journal>J. reine angew. Math.</journal>
+  <year>1982</year>
+  <volume>336</volume>
+  <pages>201–212</pages>
+  <note>Correction: ibid. 449, 217–218 (1994)</note>
+  <other type="printedkey">AL82</other>
+</article></entry>
+<entry id="Alv87"><article>
+  <author>
+    <name><first>D.</first><last>Alvis</last></name>
+  </author>  
+  <title>The left cells of the <C>Coxeter</C> group of type
+      <C><M>H_4</M></C></title>
+  <journal><value key="jalg"/></journal>
+  <year>1987</year>
+  <volume>107</volume>
+  <pages>160–168</pages>
+  <other type="printedkey">Alv87</other>
+</article></entry>
+<entry id="BC72"><article>
+  <author>
+    <name><first>C. T.</first><last>Benson</last></name>
+    <name><first>C. W.</first><last>Curtis</last></name>
+  </author>  
+  <title>On  the  degrees and rationality of certain characters
+                      of finite <C>Chevalley</C> groups</title>
+  <journal>Trans. Amer. Math. Soc.</journal>
+  <year>1972</year>
+  <volume>165</volume>
+  <pages>251–273</pages>
+  <other type="printedkey">BC72</other>
+</article></entry>
+<entry id="Ben76"><article>
+  <author>
+    <name><first>M.</first><last>Benard</last></name>
+  </author>  
+  <title><C>S</C>chur  indices  and  splitting fields of the unitary
+                      reflection groups</title>
+  <journal><value key="jalg"/></journal>
+  <year>1976</year>
+  <volume>38</volume>
+  <pages>318–342</pages>
+  <other type="printedkey">Ben76</other>
+</article></entry>
+<entry id="BM93"><article>
+  <author>
+    <name><first>M.</first><last>Broué</last></name>
+    <name><first>G.</first><last>Malle</last></name>
+  </author>  
+  <title>Zyklotomische <C>H</C>eckealgebren</title>
+  <journal>Astérisque</journal>
+  <year>1993</year>
+  <number>212</number>
+  <pages>119–189</pages>
+  <note>Représentations  unipotentes génériques
+                      et blocs des groupes réductifs finis</note>
+  <issn>0303-1179</issn>
+  <mrnumber>MR1235834 (94m:20095)</mrnumber>
+  <mrclass>20G40 (20C20 20H15)</mrclass>
+  <mrreviewer>François Digne</mrreviewer>
+  <other type="fjournal">Astérisque</other>
+  <other type="printedkey">BM93</other>
+</article></entry>
+<entry id="BMM93"><article>
+  <author>
+    <name><first>M.</first><last>Broué</last></name>
+    <name><first>G.</first><last>Malle</last></name>
+    <name><first>J.</first><last>Michel</last></name>
+  </author>  
+  <title>Generic blocks of finite reductive groups</title>
+  <journal>Astérisque</journal>
+  <year>1993</year>
+  <number>212</number>
+  <pages>7–92</pages>
+  <note>Représentations  unipotentes génériques
+                      et blocs des groupes réductifs finis</note>
+  <issn>0303-1179</issn>
+  <mrnumber>MR1235832 (95d:20072)</mrnumber>
+  <mrclass>20G05 (20C20)</mrclass>
+  <mrreviewer>Bhama Srinivasan</mrreviewer>
+  <other type="fjournal">Astérisque</other>
+  <other type="printedkey">BMM93</other>
+</article></entry>
+<entry id="BMR98"><article>
+  <author>
+    <name><first>M.</first><last>Broué</last></name>
+    <name><first>G.</first><last>Malle</last></name>
+    <name><first>R.</first><last>Rouquier</last></name>
+  </author>  
+  <title>Complex   reflection   groups,   braid  groups,  Hecke
+                      algebras</title>
+  <journal><value key="crelle"/></journal>
+  <year>1998</year>
+  <volume>500</volume>
+  <pages>127–190</pages>
+  <other type="printedkey">BMR98</other>
+</article></entry>
+<entry id="Bou68"><book>
+  <author>
+    <name><first>N.</first><last>Bourbaki</last></name>
+  </author>  
+  <title>Groupes      et      algèbres      de      <C>L</C>ie,
+                      <C>C</C>h. 4–6</title>
+  <publisher>Hermann, Paris</publisher>
+  <year>1968</year>
+  <note>Masson, Paris: 1981</note>
+  <other type="printedkey">Bou68</other>
+</book></entry>
+<entry id="Bri71"><article>
+  <author>
+    <name><first>E.</first><last>Brieskorn</last></name>
+  </author>  
+  <title>Die <C>Fundamentalgruppe</C> des <C>Raumes</C> der regulären
+  <C>Orbits</C> einer endlichen komplexen <C>Spiegelungsgruppe</C></title>
+  <journal><value key="inventm"/></journal>
+  <year>1971</year>
+  <volume>12</volume>
+  <pages>57–61</pages>
+  <other type="printedkey">Bri71</other>
+</article></entry>
+<entry id="BS72"><article>
+  <author>
+    <name><first>E.</first><last>Brieskorn</last></name>
+    <name><first>K.</first><last>Saito</last></name>
+  </author>  
+  <title><C>A</C>rtin-<C>G</C>ruppen und <C>C</C>oxeter-<C>G</C>ruppen</title>
+  <journal><value key="inventm"/></journal>
+  <year>1972</year>
+  <volume>17</volume>
+  <pages>245–271</pages>
+  <other type="printedkey">BS72</other>
+</article></entry>
+<entry id="Car72"><article>
+  <author>
+    <name><first>R. W.</first><last>Carter</last></name>
+  </author>  
+  <title>Conjugacy classes in the <C>Weyl</C> group</title>
+  <journal>Compositio Math.</journal>
+  <year>1972</year>
+  <volume>25</volume>
+  <pages>1–59</pages>
+  <other type="printedkey">Car72</other>
+</article></entry>
+<entry id="Car85"><book>
+  <author>
+    <name><first>R. W.</first><last>Carter</last></name>
+  </author>  
+  <title>Finite  groups  of <C>Lie</C> type: <C>Conjugacy</C> classes and
+                      complex characters</title>
+  <publisher>Wiley, New York</publisher>
+  <year>1985</year>
+  <other type="printedkey">Car85</other>
+</book></entry>
+<entry id="Car86"><article>
+  <author>
+    <name><first>R. W.</first><last>Carter</last></name>
+  </author>  
+  <title>Representation  Theory  of  the  <M>0</M>-<C>H</C>ecke
+                      Algebra</title>
+  <journal><value key="jalg"/></journal>
+  <year>1986</year>
+  <volume>104</volume>
+  <pages>89–103</pages>
+  <other type="printedkey">Car86</other>
+</article></entry>
+<entry id="CCN85"><book>
+  <author>
+    <name><first>J. H.</first><last>Conway</last></name>
+    <name><first>R. T.</first><last>Curtis</last></name>
+    <name><first>S. P.</first><last>Norton</last></name>
+    <name><first>R. A.</first><last>Parker</last></name>
+    <name><first>R. A.</first><last>Wilson</last></name>
+  </author>  
+  <title><C>Atlas</C> of <C>Finite</C> <C>Groups</C></title>
+  <publisher><value key="oxunpress"/></publisher>
+  <year>1985</year>
+  <other type="printedkey">CCNPW85</other>
+</book></entry>
+<entry id="Cha92"><article>
+  <author>
+    <name><first>R.</first><last>Charney</last></name>
+  </author>  
+  <title>Artin groups of finite type are bi-automatic</title>
+  <journal><value key="mathann"/></journal>
+  <year>1992</year>
+  <volume>292</volume>
+  <pages>671–683</pages>
+  <other type="printedkey">Cha92</other>
+</article></entry>
+<entry id="CR87"><book>
+  <author>
+    <name><first>C. W.</first><last>Curtis</last></name>
+    <name><first>I.</first><last>Reiner</last></name>
+  </author>  
+  <title>Methods of representation theory, vol. <C>I</C>, <C>II</C></title>
+  <publisher><value key="wiley"/></publisher>
+  <year>1981/1987</year>
+  <other type="printedkey">CR87</other>
+</book></entry>
+<entry id="Del72"><article>
+  <author>
+    <name><first>P.</first><last>Deligne</last></name>
+  </author>  
+  <title>Les     immeubles     des     groupes    de    tresses
+                      généralisés</title>
+  <journal><value key="inventm"/></journal>
+  <year>1972</year>
+  <volume>17</volume>
+  <pages>273–302</pages>
+  <other type="printedkey">Del72</other>
+</article></entry>
+<entry id="Deo89"><article>
+  <author>
+    <name><first>V. V.</first><last>Deodhar</last></name>
+  </author>  
+  <title>A  note  on  subgroups  generated  by  reflections  in
+                      <C>C</C>oxeter groups</title>
+  <journal><value key="archmath"/></journal>
+  <year>1989</year>
+  <volume>53</volume>
+  <pages>543–546</pages>
+  <other type="printedkey">Deo89</other>
+</article></entry>
+<entry id="DuC91"><manual>
+  <author>
+    <name><first>F.</first><last>DuCloux</last></name>
+  </author>  
+  <title>Coxeter Version 1.0</title>
+  <organization>Université de Lyon</organization>
+  <address>France</address>
+  <year>1991</year>
+  <other type="printedkey">DuC91</other>
+</manual></entry>
+<entry id="Dye90"><article>
+  <author>
+    <name><first>M.</first><last>Dyer</last></name>
+  </author>  
+  <title>Reflection subgroups of <C>C</C>oxeter systems</title>
+  <journal><value key="jalg"/></journal>
+  <year>1990</year>
+  <volume>135</volume>
+  <number>1</number>
+  <pages>57–73</pages>
+  <other type="printedkey">Dye90</other>
+</article></entry>
+<entry id="Gar69"><article>
+  <author>
+    <name><first>F. A.</first><last>Garside</last></name>
+  </author>  
+  <title>The braid groups and other groups</title>
+  <journal>Quart. J. Math. Oxford, Second Ser.</journal>
+  <year>1969</year>
+  <volume>20</volume>
+  <pages>235–254</pages>
+  <other type="printedkey">Gar69</other>
+</article></entry>
+<entry id="Gec94"><article>
+  <author>
+    <name><first>M.</first><last>Geck</last></name>
+  </author>  
+  <title>On  the character values of <C>I</C>wahori-<C>H</C>ecke algebras
+                      of exceptional type</title>
+  <journal>Proc. London Math. Soc.</journal>
+  <year>1994</year>
+  <volume>68</volume>
+  <pages>51–76</pages>
+  <other type="printedkey">Gec94</other>
+</article></entry>
+<entry id="Gec95"><book>
+  <author>
+    <name><first>M.</first><last>Geck</last></name>
+  </author>  
+  <title>Beiträge     zur     <C>D</C>arstellungstheorie     von
+                      <C>I</C>wahori–<C>H</C>ecke <C>A</C>lgebren</title>
+  <publisher>Verlag der Augustinus Buchhandlung, Aachen</publisher>
+  <year>1995</year>
+  <volume>11</volume>
+  <series>Aachener Beiträge zur Mathematik</series>
+  <other type="printedkey">Gec95</other>
+</book></entry>
+<entry id="GK96"><unpublished>
+  <author>
+    <name><first>M.</first><last>Geck</last></name>
+    <name><first>S.</first><last>Kim</last></name>
+  </author>  
+  <title>Bases  for  the <C>B</C>ruhat-<C>C</C>hevalley order
+                      on all finite <C>C</C>oxeter groups</title>
+  <note>Preprint</note>
+  <year>1996</year>
+  <other type="printedkey">GK96</other>
+</unpublished></entry>
+<entry id="GM97"><article>
+  <author>
+    <name><first>M.</first><last>Geck</last></name>
+    <name><first>J.</first><last>Michel</last></name>
+  </author>  
+  <title>On  ``good''  elements  in  the  conjugacy  classes of
+  finite <C>C</C>oxeter groups and their eigenvalues on the
+  irreducible representations of <C>I</C>wahori-<C>H</C>ecke
+                      algebras</title>
+  <journal>Proc. London Math. Soc.</journal>
+  <year>1997</year>
+  <note>to appear</note>
+  <other type="printedkey">GM97</other>
+</article></entry>
+<entry id="GP93"><article>
+  <author>
+    <name><first>M.</first><last>Geck</last></name>
+    <name><first>G.</first><last>Pfeiffer</last></name>
+  </author>  
+  <title>On the irreducible characters of <C>H</C>ecke algebras</title>
+  <journal>Advances in Math.</journal>
+  <year>1993</year>
+  <volume>102</volume>
+  <pages>79–94</pages>
+  <other type="printedkey">GP93</other>
+</article></entry>
+<entry id="Chv96"><article>
+  <author>
+    <name><first>M.</first><last>Geck</last></name>
+    <name><first>G.</first><last>Hiss</last></name>
+    <name><first>F.</first><last>Lübeck</last></name>
+    <name><first>G.</first><last>Malle</last></name>
+    <name><first>G.</first><last>Pfeiffer</last></name>
+  </author>  
+  <title><C>CHEVIE</C>-A system for computing
+                      and  processing  generic  character  tables for finite
+                      groups of Lie type</title>
+  <journal>AAECC</journal>
+  <year>1996</year>
+  <volume>7</volume>
+  <pages>175–210</pages>
+  <other type="printedkey">GHLMP96</other>
+</article></entry>
+<entry id="Mal95"><article>
+  <author>
+    <name><first>G.</first><last>Malle</last></name>
+  </author>  
+  <title>Unipotente <C>G</C>rade imprimitiver komplexer 
+         <C>S</C>piegelungsgruppen</title>
+  <journal>J. Algebra</journal>
+  <year>1995</year>
+  <volume>177</volume>
+  <number>3</number>
+  <pages>768–826</pages>
+</article></entry>
+<entry id="Mic15"><article>
+  <author>
+    <name><first>J.</first><last>Michel</last></name>
+  </author>  
+  <title>The development version of the <C>CHEVIE</C> package of 
+         <C>GAP3</C></title>
+  <journal>J. Algebra</journal>
+  <year>2015</year>
+  <volume>435</volume>
+  <pages>308–336</pages>
+</article></entry>
+<entry id="HR94"><unpublished>
+  <author>
+    <name><first>T.</first><last>Halverson</last></name>
+    <name><first>A.</first><last>Ram</last></name>
+  </author>  
+  <title><C>M</C>urnaghan-<C>N</C>akayama   rules   for   characters   of
+  <C>I</C>wahori-<C>H</C>ecke algebras of classical type</title>
+  <note>Preprint</note>
+  <year>1994</year>
+  <other type="printedkey">HR94</other>
+</unpublished></entry>
+<entry id="Hum90"><book>
+  <author>
+    <name><first>J. E.</first><last>Humphreys</last></name>
+  </author>  
+  <title>Reflection groups and <C>C</C>oxeter groups</title>
+  <publisher><value key="camupress"/></publisher>
+  <year>1990</year>
+  <volume>29</volume>
+  <series>Cambridge studies in advanced Math</series>
+  <other type="printedkey">Hum90</other>
+</book></entry>
+<entry id="KL79"><article>
+  <author>
+    <name><first>D. A.</first><last>Kazhdan</last></name>
+    <name><first>G.</first><last>Lusztig</last></name>
+  </author>  
+  <title>Representations   of   <C>C</C>oxeter  groups  and  <C>H</C>ecke
+                      algebras</title>
+  <journal><value key="inventm"/></journal>
+  <year>1979</year>
+  <volume>53</volume>
+  <pages>165–184</pages>
+  <other type="printedkey">KL79</other>
+</article></entry>
+<entry id="Lus81"><article>
+  <author>
+    <name><first>G.</first><last>Lusztig</last></name>
+  </author>  
+  <title>On a Theorem of <C>B</C>enson and <C>C</C>urtis</title>
+  <journal><value key="jalg"/></journal>
+  <year>1981</year>
+  <volume>71</volume>
+  <pages>490–498</pages>
+  <other type="printedkey">Lus81</other>
+</article></entry>
+<entry id="Lus86"><article>
+  <author>
+    <name><first>G.</first><last>Lusztig</last></name>
+  </author>  
+  <title>Character sheaves <C>IV</C></title>
+  <journal>Adv. in Math.</journal>
+  <year>1986</year>
+  <volume>59</volume>
+  <number>1</number>
+  <pages>1–63</pages>
+</article></entry>
+<entry id="Lus85"><book>
+  <author>
+    <name><first>G.</first><last>Lusztig</last></name>
+  </author>  
+  <title>Characters of reductive groups over a finite field</title>
+  <publisher>Princeton University Press</publisher>
+  <year>1985</year>
+  <volume>107</volume>
+  <series>Annals of Math. Studies</series>
+  <other type="printedkey">Lus85</other>
+</book></entry>
+<entry id="Mal96"><incollection>
+  <author>
+    <name><first>G.</first><last>Malle</last></name>
+  </author>  
+  <title>Degrés  relatifs  des algèbres cyclotomiques
+                      associées    aux   groupes   de   réflexions
+                      complexes de dimension deux</title>
+  <booktitle>Finite reductive groups (<C>L</C>uminy, 1994)</booktitle>
+  <publisher>Birkhäuser Boston</publisher>
+  <year>1997</year>
+  <volume>141</volume>
+  <series>Progr. Math.</series>
+  <pages>311–332</pages>
+  <address>Boston, MA</address>
+  <mrnumber>MR1429878 (98h:20019)</mrnumber>
+  <mrclass>20C99 (20F55 20G40)</mrclass>
+  <mrreviewer>François Digne</mrreviewer>
+  <other type="printedkey">Mal97</other>
+</incollection></entry>
+<entry id="Pfe94a"><article>
+  <author>
+    <name><first>G.</first><last>Pfeiffer</last></name>
+  </author>  
+  <title>Character     tables     of     <C>W</C>eyl    groups    in
+                      <C>GAP</C></title>
+  <journal>Bayreuther Math. Schr.</journal>
+  <year>1994</year>
+  <volume>47</volume>
+  <pages>165–222</pages>
+  <other type="printedkey">Pfe94</other>
+</article></entry>
+<entry id="Pfe94b"><article>
+  <author>
+    <name><first>G.</first><last>Pfeiffer</last></name>
+  </author>  
+  <title>Young   characters  on  <C>Coxeter</C>  basis  elements  of
+  <C>Iwahori</C>-<C>Hecke</C> algebras and a
+                      <C>Murnaghan</C>-<C>Nakayama</C> formula</title>
+  <journal><value key="jalg"/></journal>
+  <year>1994</year>
+  <volume>168</volume>
+  <pages>525–535</pages>
+  <other type="printedkey">Pfe94</other>
+</article></entry>
+<entry id="Pfe96"><incollection>
+  <author>
+    <name><first>G.</first><last>Pfeiffer</last></name>
+  </author>  
+  <title>Character values of <C>I</C>wahori-<C>H</C>ecke algebras of type
+                      <C><M>B</M></C></title>
+  <booktitle>Finite reductive groups (<C>L</C>uminy, 1994)</booktitle>
+  <publisher>Birkhäuser Boston</publisher>
+  <year>1997</year>
+  <volume>141</volume>
+  <series>Progr. Math.</series>
+  <pages>333–360</pages>
+  <address>Boston, MA</address>
+  <mrnumber>MR1429879 (98a:20008)</mrnumber>
+  <mrclass>20C15 (20F55)</mrclass>
+  <mrreviewer>Robert Bédard</mrreviewer>
+  <other type="printedkey">Pfe97</other>
+</incollection></entry>
+<entry id="Ram91"><article>
+  <author>
+    <name><first>A.</first><last>Ram</last></name>
+  </author>  
+  <title>A  <C>F</C>robenius  formula  for  the  characters  of  the
+                      <C>H</C>ecke algebras</title>
+  <journal><value key="inventm"/></journal>
+  <year>1991</year>
+  <volume>106</volume>
+  <pages>461–488</pages>
+  <other type="printedkey">Ram91</other>
+</article></entry>
+<entry id="Spr81"><book>
+  <author>
+    <name><first>T. A.</first><last>Springer</last></name>
+  </author>  
+  <title>Linear algebraic groups</title>
+  <publisher>Birkhäuser, Basel</publisher>
+  <year>1981</year>
+  <other type="printedkey">Spr81</other>
+</book></entry>
+<entry id="ST54"><article>
+  <author>
+    <name><first>G. C.</first><last>Shephard</last></name>
+    <name><first>J. A.</first><last>Todd</last></name>
+  </author>  
+  <title>Finite unitary reflection groups</title>
+  <journal>Canad. J. Math.</journal>
+  <year>1954</year>
+  <volume>6</volume>
+  <pages>274–304</pages>
+  <other type="printedkey">ST54</other>
+</article></entry>
+<entry id="Ste89"><article>
+  <author>
+    <name><first>J. R.</first><last>Stembridge</last></name>
+  </author>  
+  <title>On  the  eigenvalues  of representations of reflection
+                      groups and wreath products</title>
+  <journal>Pacific J. Math.</journal>
+  <year>1989</year>
+  <volume>140</volume>
+  <pages>353–396</pages>
+  <other type="printedkey">Ste89</other>
+</article></entry>
+<entry id="Luminy94"><proceedings>
+  <editor>
+    <name><first>M.</first><last>Cabanes</last></name>
+  </editor>  
+  <title>Finite   Reductive   Groups,  Related  Structures  and
+                      Representations</title>
+  <year>1996</year>
+  <volume>141</volume>
+  <series>Progress in Mathematics</series>
+  <publisher>Birkhäuser, Basel</publisher>
+  <other type="booktitle">Finite Reductive Groups, Related Structures and
+                      Representations</other>
+  <other type="printedkey">Cab96</other>
+</proceedings></entry>
+<entry id="Asterisque212"><book>
+  <author>
+    <name><first>M.</first><last>Broué</last></name>
+    <name><first>G.</first><last>Malle</last></name>
+    <name><first>J.</first><last>Michel</last></name>
+  </author>  
+  <title>Représentations  unipotentes génériques
+                      et blocs des groupes réductifs finis</title>
+  <publisher>Société Mathématique de France</publisher>
+  <year>1993</year>
+  <volume>212</volume>
+  <series>Astérisque</series>
+  <other type="booktitle">Représentations  unipotentes génériques
+                      et blocs des groupes réductifs fini</other>
+  <other type="printedkey">BMM93</other>
+</book></entry>
+<entry id="GP00"><book>
+  <author>
+    <name><first>Meinolf</first><last>Geck</last></name>
+    <name><first>G\"{o}tz</first><last>Pfeiffer</last></name>
+  </author>  
+  <title>Characters of finite <C>C</C>oxeter groups and
+      <C>I</C>wahori-<C>H</C>ecke
+              algebras</title>
+  <publisher>The Clarendon Press, Oxford University Press, New
+      York</publisher>
+  <year>2000</year>
+  <volume>21</volume>
+  <series>London Mathematical Society Monographs. New Series</series>
+  <isbn>0-19-850250-8</isbn>
+  <mrnumber>1778802</mrnumber>
+  <mrclass>20C15 (20C08 20F55)</mrclass>
+  <mrreviewer>Jian-yi Shi</mrreviewer>
+  <other type="pages">xvi+446</other>
+</book></entry>
+
+<entry id="Koe87"><book>
+  <author>
+    <name><first>Max</first><last>Koecher</last></name>
+  </author>  
+  <title>Klassische elementare <C>A</C>nalysis</title>
+  <publisher>Birkhäuser Verlag</publisher>
+  <year>1987</year>
+  <address>Basel</address>
+  <isbn>3-7643-1824-4</isbn>
+  <mrnumber>88j:00001</mrnumber>
+  <mrclass>00A05 (26A06)</mrclass>
+  <mrreviewer>H. G. Diamond</mrreviewer>
+  <other type="pages">212</other>
+</book></entry>
+</file>
+

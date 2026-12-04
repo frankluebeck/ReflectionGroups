@@ -14,19 +14,20 @@
 ##  <Returns>list of points</Returns>
 ##  <Description>
 ##  The argument <A>gens</A> is a list of group elements or a group which is
-##  acting  on points  in  the  list <A>pts</A>  via  the action  <A>opr</A>
-##  (Default is <Ref BookName="Reference" Oper="OnPoints" />). This function
+##  acting  on points  in  the  list <A>pts</A>  via  the action  <A>act</A>
+##  (default is <Ref BookName="Reference" Oper="OnPoints" />). This function
 ##  returns a list of points that  starts with the given list <A>pts</A> and
 ##  contains all orbits of points in <A>pts</A> under <A>gens</A>.
 ##  <Example><![CDATA[
 ##  gap> FullOrbits(SymmetricGroup(7),[2,3,4,3,1]);
 ##  [ 2, 3, 4, 3, 1, 5, 6, 7 ]
-##  gap> v := MutableIdentityMat(2, GF(2));;
+##  gap> v := IdentityMat(2, GF(2));;
 ##  gap> gens := GeneratorsOfGroup(SL(2,2));;
-##  gap> orbs := FullOrbits(gens, v);
-##  [ <an immutable GF2 vector of length 2>, 
-##    <an immutable GF2 vector of length 2>,
-##    <an immutable GF2 vector of length 2> ]
+##  gap> orbs := FullOrbits(gens, v);;
+##  gap> Length(orbs);
+##  3
+##  gap> orbs{[1,2]} = v;
+##  true
 ##  ]]></Example>
 ##  </Description>
 ##  </ManSection>
@@ -63,21 +64,23 @@ end);
 ##  
 ##  <#GAPDoc Label="OrbitsAndWordsPerms">
 ##  <ManSection >
-##  <Oper Name="OrbitsAndWordsPerms" Arg="perms, pts, start" />
+##  <Func Name="OrbitsAndWordsPerms" Arg="perms, pts, start" />
 ##  <Returns>list of lists</Returns>
 ##  <Description>
 ##  The arguments are a list <A>perms</A>  of permutations, a list of points
 ##  <A>pts</A> which must be invariant  under the action of <A>perms</A> and
-##  a list <A>start</A> consisting of point in <A>pts</A>.<P/>
+##  a list <A>start</A> consisting of points in <A>pts</A>.<P/>
 ##  
 ##  The result  is a list which  contains for each orbit  of <A>perms</A> on
 ##  <A>pts</A>  a list  of  triples <C>[[i0,0,0],  ..., [ik,j,jk],  ...]</C>
 ##  where <C>i0</C>  is a  representative of  the orbit  and in  the further
-##  triples <C>[ik,j,jk]</C> the  first entry <C>ik</C> is new  point of the
-##  orbit such that <C>ik^<A>perms</A>[j] = jk</C> with <C>jk</C> an earlier
-##  point of the orbit.
+##  triples <C>[ik,j,jk]</C> the first entry <C>ik</C> is a new point of the
+##  orbit such that <C>jk^<A>perms</A>[j] = ik</C> with <C>jk</C> an earlier
+##  point of the orbit. The orbits are found in the order given by
+##  <A>start</A> and then <A>pts</A>.
 ##  <Example><![CDATA[
-##  gap> ow := OrbitsAndWordsPerms([(1,2,4),(4,5,6)], [6,5..1], []);
+##  gap> perms := [(1,2,4), (4,5,6)];;
+##  gap> ow := OrbitsAndWordsPerms(perms, [6,5..1], []);
 ##  [ [ [ 6, 0, 0 ], [ 4, 2, 6 ], [ 1, 1, 4 ], [ 5, 2, 4 ], [ 2, 1, 1 ] ], 
 ##    [ [ 3, 0, 0 ] ] ]
 ##  gap> # as application we compute a transversal of the first orbit
@@ -92,13 +95,16 @@ end);
 ##  </ManSection>
 ##  <#/GAPDoc>
 ##  
-# for each orbit of <perms> on [1..maxpt] a list [[i_0,0,0],...
-# [i_k, j, i_k^(perms[j]^-1)]...] where the third point in these tripels
+# for each orbit of <perms> a list [[i_0,0,0],...
+# [i_k, j, i_k^(perms[j]^-1)]...] where the third point in these triples
 # is earlier in that orbit
 InstallGlobalFunction(OrbitsAndWordsPerms, function(perms, pts, start)
   local   lp,  res,  l,  i,  r,  a,  p,  j, max;
   lp := Length(perms);
   res := [];
+  if Length(pts) = 0 then
+    return res;
+  fi;
   max := Maximum(pts);
   l := BlistList([1..max], [1..max]);
   for i in Concatenation(start, pts) do
@@ -137,7 +143,7 @@ end);
 ##  returns an  entry <C>pivots</C> which  is a list containing  in position
 ##  <C>i</C> the column  of the pivot in row  <C>vectors[i]</C>. The entries
 ##  of the record  are mutable such that they can  be extended. The function
-##  <Ref  Func="AddToSEBasis"  />  gets  reduces a  vector  <A>vec</A>  with
+##  <Ref  Func="AddToSEBasis"  />    reduces a  vector  <A>vec</A>  with
 ##  respect to the  semiechelon basis <A>sebasis</A>. If  the reduced vector
 ##  is non-zero, it is appended to  the semiechelon basis and <K>true</K> is
 ##  returned. Otherwise <K>false</K> is returned. <P/>
@@ -330,3 +336,142 @@ InstallGlobalFunction(RightInverseMatrix, function(mat)
   return res;
 end);
 
+##  an object which knows nothing but being a finitely generated group,
+##  whose elements have the type of `example'
+##  (used internally in some places, not documented)
+InstallGlobalFunction(CHEVIE_EmptyFinitelyGeneratedGroup, function(example)
+  local   fam;
+  fam := FamilyObj([example]);
+  if not IsBound(fam!.EmptyFinGenGrpType) then
+    fam!.EmptyFinGenGrpType := NewType(FamilyObj([example]), IsGroup and
+                       IsFinitelyGeneratedGroup and IsAttributeStoringRep);
+  fi;    
+  return Objectify(fam!.EmptyFinGenGrpType, rec());
+end);
+
+###########################################################################
+##  
+##  <#GAPDoc Label="PrintNameAndArgs">
+##  <ManSection >
+##  <Attr Arg="obj" Name="PrintNameAndArgs" />
+##  <Returns>a list</Returns>
+##  <Description>
+##  This attribute returns a list of length 2: a string, usually a function
+##  name, and a list of objects (the arguments).  This attribute  is  usually set  explicitly. It  is  used by  a
+##  generic method of <Ref Oper="PrintString" BookName="Reference"/>, which
+##  generates a  string that looks like  a function call with  the data from
+##  this attribute.
+##  
+##  <Example>
+##  gap> g := SymmetricGroup(4);;
+##  gap> Print(g, "\n");
+##  SymmetricGroup( [ 1 .. 4 ] )
+##  gap> Setter(PrintNameAndArgs)(g, ["SymmetricGroup",[4]]);
+##  gap> Print(g, "\n");
+##  SymmetricGroup( 4 )
+##  </Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+##  
+InstallMethod(PrintString, ["HasPrintNameAndArgs"], function(obj)
+  local naa, res, l;
+  naa := PrintNameAndArgs(obj);
+  res := Concatenation(naa[1], "(\> \>");
+  # strings are printed with quotes
+  l := List(naa[2], function(a)
+    if IsString(a) and Length(a) > 0 then
+      return Concatenation("\"", a, "\"");
+    fi;
+    return PrintString(a);
+  end);
+  Append(res, JoinStringsWithSeparator(l, "\<,\< \>\>"));
+  Append(res, " \<\<)");
+  return res;
+end);
+InstallMethod(PrintObj, ["HasPrintNameAndArgs"], 
+function(obj)
+  Print(PrintString(obj));
+end);
+
+###########################################################################
+##  
+##  <#GAPDoc Label="IntListToString">
+##  <ManSection >
+##  <Func Arg="l[, brackets]" Name="IntListToString" />
+##  <Func Arg="l" Name="IntListTupleToString" />
+##  <Returns>a string</Returns>
+##  <Description>
+##  For a list <A>l</A> of non-negative integers <Ref
+##  Func="IntListToString"/> returns the string of digits of the entries if
+##  all entries are smaller than 10. Otherwise the entries are joined with 
+##  commas and surrounded by the two characters in <A>brackets</A> (default
+##  <C>"()"</C>). <P/>
+##  
+##  For a list <A>l</A> of such lists <Ref Func="IntListTupleToString"/> 
+##  joins the results of <Ref Func="IntListToString"/> for the entries 
+##  of <A>l</A> with <C>"|"</C>.
+##  <Example>
+##  gap> IntListToString([4,2,2,1,1]);
+##  "42211"
+##  gap> IntListToString([14,2,2,1,1]);
+##  "(14,2,2,1,1)"
+##  gap> IntListToString([14,2], "[]");
+##  "[14,2]"
+##  gap> IntListTupleToString([[3,1],[2]]);
+##  "31|2"
+##  </Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+##  
+InstallGlobalFunction(IntListToString, function(p, brackets...)
+  if Length(brackets) = 0 then
+    brackets := "()";
+  else
+    brackets := brackets[1];
+  fi;
+  if Length(p) = 0 then
+    return "";
+  elif ForAll(p, x-> IsInt(x) and x >= 0 and x < 10) then
+    return List(p, x-> CHARS_DIGITS[x+1]);
+  else
+    return Concatenation([brackets[1]], 
+                  JoinStringsWithSeparator(List(p, String), ","), 
+                  [brackets[2]]);
+  fi;
+end);
+
+InstallGlobalFunction(IntListTupleToString,
+function(p)
+  return JoinStringsWithSeparator(List(p, IntListToString), "|");
+end);
+
+###########################################################################
+##
+##  <#GAPDoc Label="TeXBracket">
+##  <ManSection >
+##  <Func Arg="s" Name="TeXBracket" />
+##  <Returns>a string</Returns>
+##  <Description>
+##  Returns the string <C>String(</C><A>s</A><C>)</C>, enclosed in braces 
+##  if it has more than one character. This is used for subscripts and 
+##  exponents in TeX output.
+##  <Example>
+##  gap> TeXBracket(7); TeXBracket(12); TeXBracket("ab");
+##  "7"
+##  "{12}"
+##  "{ab}"
+##  </Example>
+##  </Description>
+##  </ManSection>
+##  <#/GAPDoc>
+##
+##  as in CHEVIE: string for TeX subscripts
+InstallGlobalFunction(TeXBracket, function(s)
+  s := String(s);
+  if Length(s) = 1 then
+    return s;
+  fi;
+  return Concatenation("{", s, "}");
+end);

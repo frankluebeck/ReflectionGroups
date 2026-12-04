@@ -1,11 +1,10 @@
 ############################################################################
 ##  
-#W  GenRefl.gi                                                  Frank Lübeck
+#W  GenRefl.gi           GAP package ReflectionGroups          Frank Lübeck
 ##  
 ##  The files  prg/GenRefl.g{d,i} contain basic  functions for all  kinds of
-##  reflection groups: accessing generating reflections, getting and setting
-##  labels  for reflections,  the  basic functions  for creating  reflection
-##  subgroups. Groups  which don't  have additional information  about their
+##  reflection groups: accessing generating reflections and the basic 
+##  functions for creating reflection subgroups. Groups  which don't  have additional information  about their
 ##  generating  reflections  are certainly  not  very  useful as  reflection
 ##  groups.
 ##  
@@ -20,8 +19,8 @@
 ##  <Description>
 ##  This operation is  either used to create a reflection  group from a list
 ##  <A>gens</A> of  group elements or  to find the  corresponding reflection
-##  group from a related object  (e.g., from a <Ref Oper="ReflectionCoset"/>
-##  or a <Ref Oper="CoxeterWord"/>).<P/>
+##  group from a related object  (e.g., from a <Ref Func="ReflectionCoset"/>).
+##  <P/>
 ##  
 ##  In  the first  case the  generator list  <A>gens</A> must  be a  list of
 ##  generating reflections  (this is not  checked). Then this call  does the
@@ -35,7 +34,35 @@ InstallMethod(ReflectionGroup, ["IsList"], function(gens)
   local res;
   res := Group(gens);
   SetGeneratingReflections(res, GeneratorsOfGroup(res));
+  Setter(PrintNameAndArgs)(res, ["ReflectionGroup", [gens]]);
   return res;
+end);
+# with identity element, needed for case of empty gens
+InstallOtherMethod(ReflectionGroup, ["IsList", "IsObject"], function(gens, id)
+  local res;
+  res := Group(gens, id);
+  SetGeneratingReflections(res, GeneratorsOfGroup(res));
+  Setter(PrintNameAndArgs)(res, ["ReflectionGroup", [gens, id]]);
+  return res;
+end);
+
+##  Viewing reflection groups: methods for more special groups (e.g., with
+##  known reflection type) should be installed with higher rank.
+InstallMethod(ViewString, "for reflection groups", 
+              [CanGeneratingReflections], SUM_FLAGS,
+function(W)
+  local n;
+  n := NrGeneratingReflections(W);
+  if n = 1 then
+    return "<reflection group with 1 generating reflection>";
+  fi;
+  return Concatenation("<reflection group with ", String(n), 
+                       " generating reflections>");
+end);
+InstallMethod(ViewObj, "for reflection groups", 
+              [CanGeneratingReflections], SUM_FLAGS,
+function(W)
+  Print(ViewString(W));
 end);
 
 ############################################################################
@@ -87,13 +114,20 @@ end);
 ##  
 ##  <#GAPDoc Label="ReflectionParent">
 ##  <ManSection >
-##  <Attr Arg="W" Name="ReflectionParent" />
+##  <Attr Arg="U" Name="ReflectionParent" />
 ##  <Returns>a reflection (over-)group</Returns>
 ##  <Description>
 ##  
-##  Each reflection subgroup  <A>W</A> in &RefGrp; has  a reflection parent.
-##  The  &RefGrp; programs  try  to induce  information  about a  reflection
-##  subgroup as much as possible from its reflection parent.
+##  Each reflection subgroup  <A>U</A> stores its reflection parent
+##  in the attribute <Ref Attr="ReflectionParent"/>.
+##  The &ReflectionGroups; functions try to deduce information about a 
+##  reflection subgroup from its reflection parent.
+##  <P/>
+##  If <C>W</C> is the group given as argument of <Ref
+##  Oper="ReflectionSubgroup"/> then the reflection parent of the result is
+##  <C>W</C> if <C>W</C> has no reflection parent, and otherwise the 
+##  reflection parent of <C>W</C>. So, a reflection parent never has a 
+##  reflection parent itself.
 ##  
 ##  <Example>
 ##  gap> s5 := Group((1,2,3,4,5),(1,2,3,4));;   
@@ -102,9 +136,9 @@ end);
 ##  gap> Parent(W) = s5; HasReflectionParent(W);
 ##  true
 ##  false
-##  gap> U := ReflectionSubgroupByLabels(W, [2, 3]);;
-##  gap> U2 := ReflectionSubgroupByLabels(U, [3]);;
-##  gap> Parent(U2) = U; ReflectionParent(U2) = U;
+##  gap> U := ReflectionSubgroup(W, [2, 3]);;
+##  gap> U2 := ReflectionSubgroup(U, [2]);;
+##  gap> ReflectionParent(U) = W; IsIdenticalObj(ReflectionParent(U2), W);
 ##  true
 ##  true
 ##  gap> GeneratingReflections(U2);
@@ -135,14 +169,13 @@ end);
 ##  
 ##  In the example we create the  symmetric group <M>S_4</M> as a reflection
 ##  group. Here  the group  stores the  generating reflections  but actually
-##  there  is  not much  one can  do with them.  We will  see later  in <Ref
-##  Chap="chap:NatRep"/>  that  it  is  advantageous to  create  this  group
-##  with <Ref  BookName="Reference" Func="SymmetricGroup" />  (after loading
-##  &RefGrp;).
+##  there  is  not much  one can  do with them. It is more useful to create
+##  this group as Coxeter group, see <Ref Func="CoxeterGroup" 
+##  Label="for a Cartan matrix"/>.
 ##  
 ##  <Example><![CDATA[
-##  gap> W:=ReflectionGroup([(1,2),(2,3),(3,4)]);
-##  <reflection group of unknown type>
+##  gap> W := ReflectionGroup([(1,2),(2,3),(3,4)]);
+##  <reflection group with 3 generating reflections>
 ##  gap> GeneratingReflections(W);
 ##  [ (1,2), (2,3), (3,4) ]
 ##  gap> OrdersGeneratingReflections(W);
@@ -167,150 +200,11 @@ end);
        
 ###########################################################################
 ##  
-##  <#GAPDoc Label="LabelsGeneratingReflections">
-##  <ManSection >
-##  <Attr Arg="W" Name="LabelsGeneratingReflections" />
-##  <Attr Arg="W" Name="LabelsReflections" />
-##  <Returns>list of labels</Returns>
-##  <Description>
-##  
-##  For  a group  <A>W</A> in  <Ref Filt="CanGeneratingReflections"/>  these
-##  attributes  return  lists  of  labels  for  each  generating  reflection
-##  or   for  each   reflection  returned   by  <Ref   Attr="Reflections"/>,
-##  respectively. These <E>labels</E> are  used for printing and referencing
-##  purposes,   see  for   example   <Ref   Oper="CoxeterWord"/>  and   <Ref
-##  Oper="ReflectionSubgroupByLabels"/>.  A  label  can essentially  be  any
-##  &GAP; object, but it should be printed by a short string. <P/>
-##  
-##  The  default labels  are either  integers  giving the  positions in  the
-##  list  of reflections,  or for  reflection subgroups  they are  inherited
-##  from  the  <Ref  Attr="ReflectionParent"/>  group.  The  labels  can  be
-##  changed  with <Ref  Oper="ChangeLabelsGeneratingReflections"/> and  <Ref
-##  Oper="ChangeLabelsReflections"/>, respectively.
-##  
-##  <Example>
-##  gap> W:=ReflectionGroup([(1,2),(2,3),(3,4)]);;   
-##  gap> LabelsGeneratingReflections(W);
-##  [ 1 .. 3 ]
-##  </Example>
-##  </Description>
-##  </ManSection>
-##  <#/GAPDoc>
-##  
-##  `Labels[Generating]Reflections': by default positions in parent
-##  slight complication since we may not have the full list of reflections
-##  but a change of the generator labels should also change the corresponding 
-##  entries there.
-InstallMethod(LabelsGeneratingReflections, ["CanGeneratingReflections"],
-function(G)
-  local P, incl;
-  return [1..NrGeneratingReflections(G)];
-end);
-InstallMethod(LabelsGeneratingReflections, ["HasReflectionParent"],
-function(G)
-  local P, incl;
-  P := ReflectionParent(G);
-  incl := GeneratingReflectionsInclusion(G);
-  if IsSubset([1..NrGeneratingReflections(P)], incl) then
-    return LabelsGeneratingReflections(P){incl};
-  else
-    return LabelsReflections(P){incl};
-  fi;
-end);
-
-InstallMethod(LabelsReflections, ["CanGeneratingReflections"],
-function(G)
-  local res, nr;
-  res := [1..Length(Reflections(G))];
-  nr := NrGeneratingReflections(G);
-  if Tester(LabelsGeneratingReflections)(G) then
-    res{[1..nr]} := LabelsGeneratingReflections(G);
-  else
-    Setter(LabelsGeneratingReflections)(G, [1..nr]);
-  fi;
-  return res;
-end);
-InstallMethod(LabelsReflections, ["HasReflectionParent"],
-function(G)
-  local P, res, nr;
-  P := ReflectionParent(G);
-  res := LabelsReflections(P){ReflectionsInclusion(G)};
-  nr := NrGeneratingReflections(G);
-  if Tester(LabelsGeneratingReflections)(G) then
-    res{[1..nr]} := LabelsGeneratingReflections(G);
-  else
-    Setter(LabelsGeneratingReflections)(G, res{[1..nr]});
-  fi;
-  return res;
-end);
-
-
-
-###########################################################################
-##  
-##  <#GAPDoc Label="ChangeLabelsGeneratingReflections">
-##  <ManSection >
-##  <Oper Arg="W, labels" Name="ChangeLabelsGeneratingReflections" />
-##  <Oper Arg="W, labels" Name="ChangeLabelsReflections" />
-##  <Returns>nothing</Returns>
-##  <Description>
-##  
-##  These  functions   can  be   used  to   change  explicitly   the  labels
-##  returned   by   <Ref   Attr="LabelsGeneratingReflections"/>   and   <Ref
-##  Attr="LabelsReflections"/>, respectively. Here <A>W</A>  must be a group
-##  in <Ref Filt="CanGeneratingReflections"/> and <A>labels</A> must be list
-##  of new labels which has the appropriate length. Use these functions with
-##  care,  only  the  labels  of  <A>W</A>, not  its  reflection  parent  or
-##  childrens are changed.
-##  <P/>
-##  Of  course, be  careful that  the previous  labels become  invalid after
-##  using these functions.
-##  <Example>
-##  gap> W:=ReflectionGroup([(1,2),(2,3),(3,4)]);;
-##  gap> ChangeLabelsGeneratingReflections(W, "abc");
-##  </Example>
-##  </Description>
-##  </ManSection>
-##  <#/GAPDoc>
-##  
-InstallMethod(ChangeLabelsGeneratingReflections,
-        ["CanGeneratingReflections", "IsList"],
-function(G, l)
-  local   lgr, lr;
-  lgr := LabelsGeneratingReflections(G);
-  if Length(l) <> Length(lgr) then
-    Error("list must have length ", Length(lgr)); 
-  fi;
-  G!.LabelsGeneratingReflections := Immutable(l);
-  if Tester(LabelsReflections)(G) then
-    lr := ShallowCopy(G!.LabelsReflections);
-    lr{[1..NrGeneratingReflections(G)]} := G!.LabelsGeneratingReflections; 
-    G!.LabelsReflections := lr;
-  fi;
-end);
-InstallMethod(ChangeLabelsReflections,
-        ["CanGeneratingReflections", "IsList"],
-function(G, l)
-  local   lr;
-  lr := LabelsReflections(G);
-  if Length(l) <> Length(lr) then
-    Error("list must have length ", Length(lr)); 
-  fi;
-  G!.LabelsReflections := Immutable(l);
-  if Tester(LabelsGeneratingReflections)(G) then
-    G!.LabelsGeneratingReflections :=
-      G!.LabelsReflections{[1..NrGeneratingReflections(G)]}; 
-  fi;
-end);
-
-###########################################################################
-##  
 ##  <#GAPDoc Label="ReflectionSubgroupGeneric">
 ##  <ManSection >
 ##  <Heading>Creating reflection subgroups</Heading>
-##  <Oper Arg="W, poss" Name="ReflectionSubgroupByPositions" />
-##  <Oper Arg="W, labs" Name="ReflectionSubgroupByLabels" />
-##  <Oper Arg="W, elts" Name="ReflectionSubgroupByElements" />
+##  <Oper Arg="W, poss" Name="ReflectionSubgroup" />
+##  <Func Arg="W, elts" Name="ReflectionSubgroupByElements" />
 ##  <Returns>a reflection subgroup</Returns>
 ##  <Description>
 ##  
@@ -318,26 +212,22 @@ end);
 ##  Filt="CanGeneratingReflections"/> which are generated by a subset of its
 ##  reflections, therefore these are reflection groups themselves. <P/>
 ##  
-##  The three operations provide three ways to specify the reflections which
+##  The  two variants  provide two ways to specify the reflections which
 ##  generate the subgroup. The first gets a list <A>poss</A> of positions of
 ##  these generators in the list <Ref Func="Reflections" /><C>(<A>W</A>)</C>
-##  (which starts with the list  of generating reflections of <A>W</A>). The
-##  second gets a  list <A>labs</A> of labels for the  reflections, see <Ref
-##  Attr="LabelsReflections"/>. And  for the third the  argument <A>elts</A>
-##  must be a list of elements of <A>W</A> which are reflections.<P/>
+##  (which starts with the list  of generating reflections of <A>W</A>). For
+##  the second the  argument <A>elts</A> must be a list of elements of 
+##  <A>W</A> which are reflections.<P/>
 ##  
-##  A   reflection   subgroup   in    &RefGrp;   has   an   attribute   <Ref
-##  Attr="ReflectionParent"/>;  which stores  the  reflection  group it  was
-##  generated from. <P/>
+##  A reflection subgroup in &ReflectionGroups; has an attribute <Ref
+##  Attr="ReflectionParent"/> which stores  the  reflection  group <A>W</A>,
+##  or the reflection parent of <A>W</A> if <A>W</A> is itself a reflection 
+##  subgroup. <P/>
 ##  
 ##  A  reflection   subgroup  can  be   asked  for  the  embedding   of  its
 ##  reflections   into   those   of   the  reflection   parent,   see   <Ref
 ##  Attr="ReflectionsInclusion"/> and  <Ref Attr="ReflectionsRestriction"/>.
 ##  <P/>
-##  
-##  The  default  labels  (see   <Ref  Attr="LabelsReflections"/>)  for  the
-##  reflections  of a  reflection subgroup  are those  of the  corresponding
-##  elements in the reflection parent.<P/>
 ##  
 ##  Note that it can happen that  the generating reflections of the returned
 ##  subgroup may not be the reflections given in the argument.
@@ -347,28 +237,31 @@ end);
 ##  gap> Reflections(W);
 ##  [ (1,2), (2,3), (3,4), (1,3), (2,4), (1,4) ]
 ##  gap> U := ReflectionSubgroupByElements(W, [(2,3), (1,4)]);;
-##  gap> LabelsReflections(W);
-##  [ 1 .. 6 ]
-##  gap> LabelsGeneratingReflections(U);
+##  gap> GeneratingReflectionsInclusion(U);
 ##  [ 2, 6 ]
-##  gap> U2 := ReflectionSubgroupByPositions(U, [2]);;
-##  gap> LabelsGeneratingReflections(U2);
-##  [ 6 ]
+##  gap> U2 := ReflectionSubgroup(U, [2]);;
+##  gap> GeneratingReflections(U2);
+##  [ (1,4) ]
 ##  </Example>
 ##  
-##  (Note  for  programmers: Usually  new  methods  for  this need  only  be
-##  installed for the first of the  three operations since the other two are
-##  generically reduced to the first one.)
+##  These functions can be used for  groups <A>W</A> with an infinite number
+##  of reflections as long as the  generators of the subgroup are generating
+##  reflections of <A>W</A>.
+##  
+##  (Note  for  programmers: <Ref Oper="ReflectionSubgroup"/> is an
+##  operation, so that further methods can be installed for more kinds
+##  of reflection groups. The other function generically reduces to this
+##  operation.)
 ##  
 ##  </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
 ##  
 
-##  ReflectionSubgroupBasic: 2nd arg is list of positions in Reflections(..).
+##  CHEVIE_ReflectionSubgroupBasic: 2nd arg is list of positions in Reflections(..).
 ##  In the basic case we just create the corresponding subgroup. Function
 ##  can be used in other methods which do additional work.
-InstallGlobalFunction(ReflectionSubgroupBasic, function(G, l)
+InstallGlobalFunction(CHEVIE_ReflectionSubgroupBasic, function(G, l)
   local   pgr,  lr,  genr,  gincl,  res;
   pgr := [1..NrGeneratingReflections(G)];
   if IsSubset(pgr, l) then
@@ -376,11 +269,10 @@ InstallGlobalFunction(ReflectionSubgroupBasic, function(G, l)
       l := Set(l);
     fi;
     genr := GeneratingReflections(G){l};
-    gincl := GeneratingReflectionsInclusion(G){l};
   else
     genr := Reflections(G){l};
-    gincl := ReflectionsInclusion(G){l};
   fi;
+  gincl := l;
   # here the 'NC' is important in case of infinite groups
   res := SubgroupNC(G, genr);
   SetGeneratingReflections(res, genr);
@@ -390,8 +282,28 @@ InstallGlobalFunction(ReflectionSubgroupBasic, function(G, l)
 end);
 
 ##  Basic function is the general method.
-InstallMethod(ReflectionSubgroupByPositions, 
-              ["CanGeneratingReflections", "IsList"], ReflectionSubgroupBasic);
+InstallMethod(ReflectionSubgroup, 
+              ["CanGeneratingReflections", "IsList"], CHEVIE_ReflectionSubgroupBasic);
+
+##  A reflection subgroup of a reflection subgroup U is constructed as
+##  reflection subgroup of the reflection parent of U. So, a reflection 
+##  parent never has a reflection parent itself.
+InstallMethod(ReflectionSubgroup, "delegate to reflection parent",
+              ["CanGeneratingReflections and HasReflectionParent", "IsList"], 
+              SUM_FLAGS,
+function(U, l)
+  local n, inc;
+  n := NrGeneratingReflections(U);
+  if ForAll(l, i-> IsPosInt(i) and i <= n) then
+    # works also for infinite groups
+    inc := GeneratingReflectionsInclusion(U);
+  elif CanGeneratingRoots(U) then
+    inc := RootsInclusion(U);
+  else
+    inc := ReflectionsInclusion(U);
+  fi;
+  return ReflectionSubgroup(ReflectionParent(U), inc{l});
+end);
 
 ###########################################################################
 ##  
@@ -401,38 +313,38 @@ InstallMethod(ReflectionSubgroupByPositions,
 ##  
 ##  <#GAPDoc Label="ReflectionsInclusion">
 ##  <ManSection >
-##  <Oper Arg="W" Name="ReflectionsInclusion" />
-##  <Oper Arg="W" Name="GeneratingReflectionsInclusion" />
-##  <Oper Arg="W" Name="ReflectionsRestriction" />
+##  <Attr Arg="U" Name="ReflectionsInclusion" />
+##  <Attr Arg="U" Name="GeneratingReflectionsInclusion" />
+##  <Attr Arg="U" Name="ReflectionsRestriction" />
 ##  <Returns>lists of positions</Returns>
 ##  <Description>
 ##  
-##  Let   <A>W</A>    be   a   reflection   subgroup    and   <C>G</C>   its
+##  Let   <A>U</A>    be   a   reflection   subgroup    and   <C>W</C>   its
 ##  reflection  parent,  see  <Ref  Attr="ReflectionParent"/>.  Furthermore,
-##  let  <C>reflW</C>   and  <C>reflG</C>   be  the  lists   of  reflections
-##  <C>Reflections(<A>W</A>)</C>  and  <C>Reflections(G)</C>,  respectively.
+##  let  <C>reflU</C>   and  <C>reflW</C>   be  the  lists   of  reflections
+##  <C>Reflections(<A>U</A>)</C>  and  <C>Reflections(W)</C>,  respectively.
 ##  <P/>
 ##  
-##  Then    <C>ReflectionsInclusion(<A>W</A>)</C>    is   a    list    which
+##  Then    <C>ReflectionsInclusion(<A>U</A>)</C>    is   a    list    which
 ##  contains    in     position    <C>i</C>    the    position     of    the
-##  <C>i</C>-th   element  of   <C>reflW</C>  in   the  list   <C>reflG</C>.
-##  <C>GeneratingReflectionsInclusion(<A>W</A>)</C> is  just the  first part
+##  <C>i</C>-th   element  of   <C>reflU</C>  in   the  list   <C>reflW</C>.
+##  <C>GeneratingReflectionsInclusion(<A>U</A>)</C> is  just the  first part
 ##  of  the same  list which  corresponds to  the generating  reflections of
-##  <A>W</A>. This is often sufficient to  know and works also when the list
+##  <A>U</A>. This is often sufficient to  know and works also when the list
 ##  of all reflections is very long or even infinite.<P/>
 ##  
-##  The  list returned  by  <C>ReflectionsRestriction(W)</C>  is unbound  in
-##  position  <C>i</C> if  the <C>i</C>-th  element of  <C>reflG</C> is  not
-##  contained in <C>reflW</C>. Otherwise it is bound to the position of this
-##  element in <C>reflW</C>.<P/>
+##  The  list returned  by  <C>ReflectionsRestriction(U)</C>  is unbound  in
+##  position  <C>i</C> if  the <C>i</C>-th  element of  <C>reflW</C> is  not
+##  contained in <C>reflU</C>. Otherwise it is bound to the position of this
+##  element in <C>reflU</C>.<P/>
 ##  
-##  If  <A>W</A> has  no  reflection  parent then  <A>W</A>  itself is  used
+##  If  <A>U</A> has  no  reflection  parent then  <A>U</A>  itself is  used
 ##  instead.
 ##  
 ##  <Example>
 ##  gap> W := ReflectionGroup([(1,2), (2,3), (3,4)]);; Reflections(W);
 ##  [ (1,2), (2,3), (3,4), (1,3), (2,4), (1,4) ]
-##  gap> U := ReflectionSubgroupByLabels(W, [2, 3]);; Reflections(U);
+##  gap> U := ReflectionSubgroup(W, [2, 3]);; Reflections(U);
 ##  [ (2,3), (3,4), (2,4) ]
 ##  gap> ReflectionsInclusion(U);  
 ##  [ 2, 3, 5 ]
@@ -487,25 +399,8 @@ end);
 InstallMethod(ReflectionsRestriction, ["CanGeneratingReflections"],
 G-> ReflectionsInclusion(G));
 
-##  generic `ReflectionSubgroup' by labels instead of positions:
-InstallMethod(ReflectionSubgroupByLabels,
-        ["CanGeneratingReflections", "IsList"],
-function(G, l)
-  local   lr,  ll;
-  # first check is subset of generating reflections (G may be infinite)
-  lr := LabelsGeneratingReflections(G);
-  if IsSubset(lr, l) then
-    ll := List(l, x-> Position(lr, x));
-  else
-    lr := LabelsReflections(G);
-    ll := List(l, x-> Position(lr, x));
-  fi;
-  return ReflectionSubgroupByPositions(G, ll);
-end);
-
 ##  generic `ReflectionSubgroup' by elements instead of positions:
-InstallMethod(ReflectionSubgroupByElements,
-        ["CanGeneratingReflections", "IsList"],
+InstallGlobalFunction(ReflectionSubgroupByElements,
 function(G, l)
   local   lr,  ll;
   lr := GeneratingReflections(G);
@@ -516,7 +411,7 @@ function(G, l)
     lr := Reflections(G);
     ll := List(l, x-> Position(lr, x));
   fi;
-  return ReflectionSubgroupByPositions(G, ll);
+  return ReflectionSubgroup(G, ll);
 end);
 
 ##  default for GeneratorsOfGroup is GeneratingReflections

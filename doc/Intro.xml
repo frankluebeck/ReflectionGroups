@@ -1,8 +1,52 @@
-<Chapter Label="ch:Intro">
-<Heading>Introduction and Overview</Heading>
+<!--  Intro.xml                                        Frank Lübeck  -->
 
-This chapter should contain an overview of this package.
+<Chapter Label="ch:Intro">
+<Heading>Introduction</Heading>
+
+The &ReflectionGroups; package provides functionality for reflection groups, in 
+particular Coxeter groups, root systems and Coxeter cosets, their conjugacy 
+classes and characters, and character tables of Iwahori-Hecke algebras. 
+The functionality and the data collections are taken from the &CHEVIE; 
+package for <Package>GAP 3</Package>, see <Cite Key="Chv96"/>, and in 
+particular from the much extended development version of &CHEVIE; by 
+Jean Michel, see <Cite Key="Mic15"/>. <P/>
+
+This package is meant as a basis for further packages, for example on 
+reductive groups and their representations.
+These other packages may also port more functionality from &CHEVIE; in 
+<Package>GAP 3</Package>.
+
+<Section Label="sec:diffCHEVIE">
+<Heading>Differences to &CHEVIE; in <Package>GAP 3</Package></Heading>
+
+Here are a few remarks for users of the <Package>GAP 3</Package> version
+of &CHEVIE;.
+
+Of course, we use  <Package>GAP 4</Package> style declarations a methods. E.g.,
+if <C>W</C> is a  Coxeter group with root system we  access the root lengths
+with <C>RootLengths(W)</C> instead of <C>W.rootLengths</C> in  
+<Package>GAP 3</Package>.
+
+Here <C>Roots(W)</C> and <C>Coroots(W)</C> return the roots  and coroots
+in the same basis as the generating roots and coroots. But you get them
+as linear combinations of simple ones via <C>RootsBySimples(W)</C> and
+<C>CorootsBySimples(W)</C>.
+
+The utilities for floating point approximations are extended by a simple
+interval arithmetic such that we can decide if a real cyclotomic number
+is positive, see <Ref Func="HasPositiveRealPartCyc"/>. This is used to 
+implement <Ref Oper="CoxeterWord" Label="for an element"/> for 
+arbitrary Coxeter groups. Coxeter words a  <Package>GAP 4</Package>
+objects with lazy evaluation.
+
+The data in the <F>data/</F> subdirectory are organized by functionality 
+instead of type. The utilities for loading and caching data can also be 
+used by other packages, see <Ref Sect="sec:UtilDataTree"/> and
+<Ref Sect="sec:CHEVIEDATA"/>.
+
+
+
+
+</Section>
 
 </Chapter>
-
-

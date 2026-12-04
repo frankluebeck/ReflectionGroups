@@ -16,9 +16,9 @@
 /doc/*.pnr
 /doc/*.six
 /doc/*.tex
+/doc/*.pdf
 /doc/*.toc
 /doc/*.xml.bib
 /doc/manual.pdf
-/a.g
 *~
 

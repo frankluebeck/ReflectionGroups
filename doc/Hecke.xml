@@ -1,0 +1,26 @@
+<!--  Hecke.xml                                        Frank Lübeck  -->
+
+<Chapter Label="ch:Hecke">
+<Heading>Character Tables of Iwahori-Hecke Algebras</Heading>
+
+This chapter describes functions for the character tables of 
+Iwahori-Hecke algebras of finite Coxeter groups, with arbitrary 
+parameters (numbers, indeterminates, ...). The package does not provide 
+objects for Hecke algebras or their elements; the values of characters on
+arbitrary basis elements <M>T_w</M> are computed from the character table
+via the class polynomials of <M>T_w</M>. 
+<P/>
+See <Cite Key="GP00"/> for the background.
+
+<Section Label="sec:HeckeTables">
+<Heading>Parameters and character tables</Heading>
+
+<#Include Label="HeckeParameters">
+
+<#Include Label="HeckeCharacterTable">
+
+<#Include Label="HeckeClassPolynomials">
+
+</Section>
+
+</Chapter>

@@ -1,13 +1,14 @@
 ############################################################################
 ##  
-#W  PackageInfo.g      GAP package ReflectionGroups             Frank Lübeck
+#W  PackageInfo.g        GAP package ReflectionGroups           Frank Lübeck
 ##  
 ##  Meta information for the package.
 
 SetPackageInfo( rec(
 
 PackageName := "ReflectionGroups",
-Subtitle := "Basic functionality for reflection groups",
+Subtitle := "Reflection groups, Coxeter groups and their characters",
+License := "GPL-2.0-or-later",
 CurrentVersion := function()
   local this, dir, v;
   this := INPUT_FILENAME();
@@ -16,41 +17,40 @@ CurrentVersion := function()
   NormalizeWhitespace(v);
   return v;
 end,
-Version := ~.CurrentVersion(),
+Version := "0.2.dev",
 # dd/mm/yyyy
-Date := "20/02/2018",
+Date := "04/12/2026",
 Persons := [
   rec(
     IsAuthor := true,
     IsMaintainer := true,
     FirstNames := "Frank",
     LastName := "Lübeck",
-    WWWHome := "http://www.math.rwth-aachen.de/~Frank.Luebeck",
+    WWWHome := "https://www.math.rwth-aachen.de/~Frank.Luebeck",
     Email := "Frank.Luebeck@Math.RWTH-Aachen.De",
     PostalAddress := Concatenation(
                "Frank Lübeck\n",
-               "Lehrstuhl D für Mathematik\n",
+               "Lehrstuhl für Algebra und Zahlentheorie\n",
                "RWTH Aachen\n",
                "Pontdriesch 14/16\n",
                "52062 Aachen\n",
                "GERMANY" ),
     Place := "Aachen",
-    Institution := "Lehrstuhl D für Mathematik, RWTH Aachen",
+    Institution := "Lehrstuhl für Algebra und Zahlentheorie, RWTH Aachen",
   ),
 ],
 
 SourceRepository := rec(
   Type := "git",
-  URL := 
-     "https://github.com/https://github.com/frankluebeck/ReflectionGroups.git/",
+  URL := "https://github.com/frankluebeck/ReflectionGroups.git/"
 ),
-IssueTrackerURL := Concatenation( ~.SourceRepository.URL, "/issues" ),
+IssueTrackerURL := Concatenation( "https:// ", ~.SourceRepository.URL, "/issues" ),
 PackageWWWHome  :=
-              "http://www.math.rwth-aachen.de/~Frank.Luebeck/ReflectionGroups/",
+              "https://www.math.rwth-aachen.de/~Frank.Luebeck/ReflectionGroups/",
 PackageInfoURL  := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
 README_URL      := Concatenation( ~.PackageWWWHome, "README.md" ),
 ArchiveURL      := Concatenation( ~.PackageWWWHome, 
-                                 "ReflectionGroups-", ~.Version ),
+                                 "ReflectionGroups-0.2.dev"),
 ArchiveFormats := ".tar.gz",
 Status := "dev",
 AbstractHTML   :=  "",
@@ -60,16 +60,17 @@ PackageDoc := rec(
   HTMLStart := "doc/chap0.html",
   PDFFile   := "doc/manual.pdf",
   SixFile   := "doc/manual.six",
-  LongTitle := "Basic functionality for reflection groups",
+  LongTitle := "Reflection groups, Coxeter groups and their characters",
 ),
 Dependencies := rec(
-  GAP := ">= 4.8",
-  NeededOtherPackages := [ [ "GAPDoc", ">= 1.5" ] ],
-  SuggestedOtherPackages := [ ],
+  GAP := ">= 4.16",
+  NeededOtherPackages := [ [ "GAPDoc", ">= 1.6" ], [ "CTblLib", ">= 1.3" ],
+                           [ "CCTab", ">= 0.3" ] ],
+  SuggestedOtherPackages := [ [ "Browse", ">= 1.8" ] ],
   ExternalConditions := [ ],
 ),
 AvailabilityTest := ReturnTrue,
 TestFile := "tst/testall.g",
+Keywords := [ "reflection group", "Coxeter group", "root system",
+              "Iwahori-Hecke algebra", "CHEVIE" ],
 ));
-
-

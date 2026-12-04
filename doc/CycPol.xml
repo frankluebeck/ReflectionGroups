@@ -1,0 +1,25 @@
+<!--  CycPol.xml                                       Frank Lübeck  -->
+
+<Chapter Label="ch:CycPol">
+<Heading>Cyclotomic Polynomials and CycPols</Heading>
+
+Many polynomials appearing in the theory of reflection groups and reductive
+groups (orders of tori, generic degrees, Schur elements, ...) are products
+of cyclotomic polynomials (and of factors <M>q - \zeta</M> for roots of 
+unity <M>\zeta</M>). The &ReflectionGroups; package provides objects 
+which store such polynomials (and rational functions) in factorized form.
+
+<Section Label="sec:CycPol">
+<Heading>CycPols</Heading>
+
+<#Include Label="CycPol">
+
+<#Include Label="CycPolValue">
+
+<#Include Label="StringCycPol">
+
+<#Include Label="AsRootOfUnity">
+
+</Section>
+
+</Chapter>

@@ -1,0 +1,27 @@
+<!--  ReflCoset.xml                                    Frank Lübeck  -->
+
+<Chapter Label="ch:ReflCoset">
+<Heading>Reflection Cosets</Heading>
+
+Reflection cosets <M>W\phi</M> (in particular Coxeter cosets) are the 
+combinatorial objects describing finite reductive groups which are not 
+split. This chapter describes their construction, their reflection type 
+and their conjugacy classes and characters. Currently, only Coxeter 
+cosets are implemented.
+
+<Section Label="sec:ReflCoset">
+<Heading>Constructing reflection cosets</Heading>
+
+<#Include Label="ReflectionCoset">
+
+<#Include Label="ReducedInRightCoset">
+
+<#Include Label="ReflectionTypeCoset">
+
+<#Include Label="PhiFactors">
+
+<#Include Label="CosetClasses">
+
+</Section>
+
+</Chapter>
